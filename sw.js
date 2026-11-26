@@ -1,7 +1,7 @@
 // オフラインでも起動できるよう、アプリ本体と MediaPipe のファイルをキャッシュします。
 // index.html を更新したら VERSION を上げてください。
-// build: export-import backup (Dropbox sync removed)
-const VERSION = 'sampler-v9';
+// build: preset / live set sharing (export-import), unified page bar, compact edit panels
+const VERSION = 'sampler-v10';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

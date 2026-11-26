@@ -18,7 +18,7 @@
 <title>POCKET SAMPLER</title>
 <style>
 :root{--bg:#0a0a0b;--card:#161617;--ink:#f4f4f5;--sub:#8c8c91;--ac:#ffffff;--on:#0a0a0b;--act:#2a2a2d;--line:#2a2a2d;--sh:0 0 0 1px #262629;--dng:#c4c4c8;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+box-sizing:border-box;padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 6px);color-scheme:dark}
 html,body{overscroll-behavior:none}
 html{height:100%;-webkit-touch-callout:none;-webkit-text-size-adjust:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -151,6 +151,41 @@ html{background:var(--bg)}
   body{max-width:560px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line)}
   .sheet{max-width:560px;margin:0 auto}
 }
+
+/* ---- v10: 余白・統一ページバー・コンパクト編集パネル ---- */
+.pgbar{padding:14px 14px 4px;min-height:56px}
+.bar{padding:0 0 14px}
+.scr{overflow:hidden}
+.xyw{min-height:130px}
+.xed{max-height:none;overflow:visible;padding:10px 14px 12px;margin:0 14px 8px}
+.xed .sub{margin:6px 0 0;font-size:11px;word-break:normal}
+.mts{display:grid;grid-template-columns:repeat(var(--c,2),minmax(0,1fr));gap:6px 12px}
+.mt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 6px;align-items:baseline;margin:0;font-size:10px}
+.mt span{width:auto;grid-area:1/1}
+.mt em{width:auto;grid-area:1/2;text-align:right;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mt i{grid-area:2/1/3/3}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin-top:8px}
+.sg .sl{min-width:0}
+.sg label{margin:0;font-size:11px}
+.sg input[type=range]{height:24px;margin:0}
+.sg .btn{align-self:end}
+.btn.sm{padding:9px 8px;font-size:12px}
+.kk{display:flex;gap:8px;align-items:flex-start;margin-top:8px}
+.kk label{display:block;flex:0 0 62px;margin:0;padding-top:7px;font-size:11px;line-height:1.3}
+.kk label span{display:block;font-weight:500}
+.chips{display:grid;gap:4px;flex:1;min-width:0}
+.chips.c7{grid-template-columns:repeat(7,minmax(0,1fr))}
+.chips.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chip{padding:0;height:28px;display:flex;align-items:center;justify-content:center;font-size:11px;border-radius:8px}
+.sheet{max-height:92%;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px))}
+.sheet h3{margin-bottom:8px}
+.sheet label{margin:10px 0 4px}
+.sheet .seg button{padding:7px 4px}
+.sheet .row{margin-top:10px}
+.sheet .btn{padding:11px}
+.sheet .btn.sm{padding:9px 8px}
+.pi .sh{padding:10px;color:var(--ink)}
+.pi .sh svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -159,12 +194,16 @@ html{background:var(--bg)}
   <div class="pgbar" data-k="ts"><button class="pn ed" data-a="pre"></button><div class="pc2"><span class="pgd"></span><span class="pgt"></span><button class="ed" data-a="add">＋</button></div></div>
   <div class="xyw"><div id="tsw"><div id="tsg"></div><canvas id="tsc"></canvas><div id="tsov"><p id="tsmsg"></p><button class="btn" id="tsCam" style="width:auto;padding:12px 22px"></button></div></div></div>
   <div class="xed" id="xed3">
-    <div class="mt"><span>VOLUME</span><i><b id="mT1"></b></i><em id="vT1"></em></div>
-    <div class="mt"><span>SHAKE BOOST</span><i><b id="mT2"></b></i><em id="vT2"></em></div>
+    <div class="mts" style="--c:2">
+      <div class="mt"><span>VOLUME</span><i><b id="mT1"></b></i><em id="vT1"></em></div>
+      <div class="mt"><span>SHAKE BOOST</span><i><b id="mT2"></b></i><em id="vT2"></em></div>
+    </div>
     <div class="sub">手の位置のパッドが鳴ります。手が外れても止まらず、■で全ミュートします。</div>
-    <label>基本音量 <span id="lB"></span></label><input type="range" id="cB" min="0" max="1" step="0.01">
-    <label>距離→音量の感度 <span id="lDS"></span></label><input type="range" id="cDS" min="0" max="1" step="0.01">
-    <label>揺れ→音量の感度 <span id="lSK"></span></label><input type="range" id="cSK" min="0" max="1" step="0.01">
+    <div class="sg">
+      <div class="sl"><label>基本音量 <span id="lB"></span></label><input type="range" id="cB" min="0" max="1" step="0.01"></div>
+      <div class="sl"><label>距離→音量 <span id="lDS"></span></label><input type="range" id="cDS" min="0" max="1" step="0.01"></div>
+      <div class="sl"><label>揺れ→音量 <span id="lSK"></span></label><input type="range" id="cSK" min="0" max="1" step="0.01"></div>
+    </div>
   </div>
   <div class="bar"><button class="ib fnb" aria-label="機能切り替え（長押しでメニュー）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button><div class="mode" id="mode4"><button data-m="play" class="on">▶ 演奏</button><button data-m="edit">✎ 編集</button></div><button class="ib" id="tsMute" aria-label="全ミュート">■</button><button class="ib sensb" id="sens3" aria-label="モーションセンサー"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4.5 9v6M19.5 9v6"/></svg></button></div>
 </section>
@@ -174,67 +213,69 @@ html{background:var(--bg)}
     <div id="thov"><h3>テルミン風 空間演奏</h3><p id="thmsg"></p><p>手のひらをカメラに向けて動かします。<br>上下＝ピッチ（下ほど高い） ／ 左＝倍音が増える ／ 近づく＝音が大きくなる<br>手が外れると自動でミュートされます。</p>
       <button class="btn" id="ovCam">カメラを許可する</button></div></div></div>
   <div class="xed" id="xed2">
-    <div class="mt"><span>PITCH</span><i><b id="mP2"></b></i><em id="vP2"></em></div>
-    <div class="mt"><span>HARMONICS</span><i><b id="mH2"></b></i><em id="vH2"></em></div>
-    <div class="mt"><span>VOLUME(Z)</span><i><b id="mZ2"></b></i><em id="vZ2"></em></div>
-    <div class="mt"><span>VIBRATO</span><i><b id="mV2"></b></i><em id="vV2"></em></div>
+    <div class="mts" style="--c:2">
+      <div class="mt"><span>PITCH</span><i><b id="mP2"></b></i><em id="vP2"></em></div>
+      <div class="mt"><span>HARMONICS</span><i><b id="mH2"></b></i><em id="vH2"></em></div>
+      <div class="mt"><span>VOLUME(Z)</span><i><b id="mZ2"></b></i><em id="vZ2"></em></div>
+      <div class="mt"><span>VIBRATO</span><i><b id="mV2"></b></i><em id="vV2"></em></div>
+    </div>
     <div class="sub" id="sst2"></div>
-    <label>音域 <span id="lS2"></span></label><input type="range" id="cS2" min="1" max="4" step="1">
-    <label>最低音 <span id="lL2"></span></label><input type="range" id="cL2" min="24" max="72" step="1">
-    <label>倍音の最大量（Xが左端のとき） <span id="lH2"></span></label><input type="range" id="cH2" min="0" max="1" step="0.01">
-    <label>距離→音量の感度 <span id="lD2"></span></label><input type="range" id="cD2" min="0" max="1" step="0.01">
-    <label>ビブラート感度 <span id="lV2"></span></label><input type="range" id="cV2" min="0" max="1" step="0.01">
-    <label>ビブラート幅（最大1オクターブ） <span id="lW2"></span></label><input type="range" id="cW2" min="0" max="1" step="0.005">
-    <label>音量 <span id="lM2"></span></label><input type="range" id="cM2" min="0" max="1" step="0.01">
-    <div class="row"><button class="btn g" id="cTest2">揺れテスト: OFF</button></div>
+    <div class="sg">
+      <div class="sl"><label>音域 <span id="lS2"></span></label><input type="range" id="cS2" min="1" max="4" step="1"></div>
+      <div class="sl"><label>最低音 <span id="lL2"></span></label><input type="range" id="cL2" min="24" max="72" step="1"></div>
+      <div class="sl"><label>倍音の最大量 <span id="lH2"></span></label><input type="range" id="cH2" min="0" max="1" step="0.01"></div>
+      <div class="sl"><label>距離→音量 <span id="lD2"></span></label><input type="range" id="cD2" min="0" max="1" step="0.01"></div>
+      <div class="sl"><label>ビブラート感度 <span id="lV2"></span></label><input type="range" id="cV2" min="0" max="1" step="0.01"></div>
+      <div class="sl"><label>ビブラート幅 <span id="lW2"></span></label><input type="range" id="cW2" min="0" max="1" step="0.005"></div>
+      <div class="sl"><label>音量 <span id="lM2"></span></label><input type="range" id="cM2" min="0" max="1" step="0.01"></div>
+      <button class="btn g sm" id="cTest2">揺れテスト: OFF</button>
+    </div>
   </div>
   <div class="bar"><button class="ib fnb" aria-label="機能切り替え（長押しでメニュー）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button><div class="mode" id="mode3"><button data-m="play" class="on">▶ 演奏</button><button data-m="edit">✎ 編集</button></div><button class="ib" id="camb" aria-label="カメラのオン/オフ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg></button><button class="ib sensb" id="sens2" aria-label="モーションセンサー"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4.5 9v6M19.5 9v6"/></svg></button></div>
 </section>
 <section class="scr" id="s1">
-<header>
-  <button id="pb"></button>
-  <button class="ib" id="addPg" aria-label="ページ追加">＋</button>
-</header>
+<div class="pgbar" data-k="sampler"><button class="pn ed" data-a="pre"></button><div class="pc2"><span class="pgd"></span><span class="pgt"></span><button class="ed" data-a="add">＋</button></div></div>
 <p id="hint"></p>
 <main class="sc" id="sc"></main>
-<div class="foot"><span id="dots" style="display:flex;gap:6px"></span><span id="pc"></span></div>
 <div class="bar"><button class="ib fnb" aria-label="機能切り替え（長押しでメニュー）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button><div class="mode" id="mode"><button data-m="play" class="on">▶ 演奏</button><button data-m="edit">✎ 編集</button></div><button class="ib" id="stopAll" aria-label="全停止">■</button></div>
 </section>
 <section class="scr" id="s2">
   <div class="pgbar" data-k="xy"><button class="pn ed" data-a="pre"></button><div class="pc2"><span class="pgd"></span><span class="pgt"></span><button class="ed" data-a="add">＋</button></div></div>
   <div class="xyw"><div id="xy"><canvas id="cv"></canvas></div></div>
   <div class="xed" id="xed">
-    <div class="mt"><span>PITCH</span><i><b id="mP"></b></i><em id="vP"></em></div>
-    <div class="mt"><span>HARMONICS</span><i><b id="mH"></b></i><em id="vH"></em></div>
-    <div class="mt"><span>VIBRATO</span><i><b id="mV"></b></i><em id="vV"></em></div>
+    <div class="mts" style="--c:3">
+      <div class="mt"><span>PITCH</span><i><b id="mP"></b></i><em id="vP"></em></div>
+      <div class="mt"><span>HARMONICS</span><i><b id="mH"></b></i><em id="vH"></em></div>
+      <div class="mt"><span>VIBRATO</span><i><b id="mV"></b></i><em id="vV"></em></div>
+    </div>
     <div class="sub" id="sst"></div>
-    <label>音域 <span id="lS"></span></label><input type="range" id="cS" min="1" max="4" step="1">
-    <label>最低音 <span id="lL"></span></label><input type="range" id="cL" min="24" max="72" step="1">
-    <label>倍音の最大量（Xが左端のとき） <span id="lH"></span></label><input type="range" id="cH" min="0" max="1" step="0.01">
-    <label>ビブラート感度 <span id="lV"></span></label><input type="range" id="cV" min="0" max="1" step="0.01">
-    <label>ビブラート幅（最大1オクターブ） <span id="lW"></span></label><input type="range" id="cW" min="0" max="1" step="0.005">
-    <label>音量 <span id="lM"></span></label><input type="range" id="cM" min="0" max="1" step="0.01">
-    <label>キー <span id="lK"></span></label><div class="chips" id="cK"></div>
-    <label>スケール</label><div class="chips" id="cSc"></div>
-    <div class="row"><button class="btn g" id="cSnap"></button><button class="btn g" id="cTest">揺れテスト: OFF</button></div>
+    <div class="sg">
+      <div class="sl"><label>音域 <span id="lS"></span></label><input type="range" id="cS" min="1" max="4" step="1"></div>
+      <div class="sl"><label>最低音 <span id="lL"></span></label><input type="range" id="cL" min="24" max="72" step="1"></div>
+      <div class="sl"><label>倍音の最大量 <span id="lH"></span></label><input type="range" id="cH" min="0" max="1" step="0.01"></div>
+      <div class="sl"><label>ビブラート感度 <span id="lV"></span></label><input type="range" id="cV" min="0" max="1" step="0.01"></div>
+      <div class="sl"><label>ビブラート幅 <span id="lW"></span></label><input type="range" id="cW" min="0" max="1" step="0.005"></div>
+      <div class="sl"><label>音量 <span id="lM"></span></label><input type="range" id="cM" min="0" max="1" step="0.01"></div>
+    </div>
+    <div class="kk"><label>キー<span id="lK"></span></label><div class="chips c7" id="cK"></div></div>
+    <div class="kk"><label>スケール</label><div class="chips c3" id="cSc"></div></div>
+    <div class="sg"><button class="btn g sm" id="cSnap"></button><button class="btn g sm" id="cTest">揺れテスト: OFF</button></div>
   </div>
   <div class="bar"><button class="ib fnb" aria-label="機能切り替え（長押しでメニュー）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button><div class="mode" id="mode2"><button data-m="play" class="on">▶ 演奏</button><button data-m="edit">✎ 編集</button></div><button class="ib sensb" id="sens" aria-label="モーションセンサー"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4.5 9v6M19.5 9v6"/></svg></button></div>
 </section>
 <section class="scr" id="s3">
   <div class="lsw">
     <h3>LIVE SET</h3>
-    <div class="sub">サンプラー（全ページ・音声・設定）、XYパッド、テルミン、テルミン式サンプラーの全状態を、まとめて保存・呼び出しできます。</div>
+    <div class="sub">アプリ全体（サンプラー・XYパッド・テルミン・テルミン式サンプラー）の状態を、ライブセットとして保存・呼び出しできます。</div>
     <label>現在のライブセット <span id="lsn"></span></label>
     <input type="text" id="lsi" placeholder="ライブセット名" maxlength="30">
     <div class="row"><button class="btn" id="lsSave">この名前で保存</button><button class="btn g" id="lsNew">新規（初期化）</button></div>
-    <label>保存済み</label>
+    <label>保存済み（<span style="display:inline-block;width:14px;height:14px;vertical-align:-3px"><svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg></span> で共有）</label>
     <div id="lsl"></div>
-    <label>データのバックアップ・端末間の移行</label>
-    <div class="sub">ライブセット・プリセット・全ページ・音声ファイルを1つのファイル（.json）にまとめて保存し、別の端末（iPhone / Windows）や別のブラウザで読み込むと、環境と音声データをそのまま復元できます。</div>
-    <button class="btn" id="syOut" style="margin-top:12px">データのエクスポート（保存・共有）</button>
-    <button class="btn g" id="syIn" style="margin-top:8px">データのインポート（読み込み）</button>
-    <input type="file" id="syFile" accept=".json,application/json" hidden>
-    <div class="sub">エクスポート：iPhone は共有シート（「ファイルに保存」やAirDropなど）、PCはダウンロードされます。インポート：同じ名前のプリセット・ライブセットは上書きされ、現在の環境も読み込んだ内容に置き換わります。</div>
+    <label>共有（端末間のやりとり）</label>
+    <div class="row" style="margin-top:0"><button class="btn g" id="lsAllOut">すべて書き出し</button><button class="btn" id="lsIn">ファイルから読み込む</button></div>
+    <input type="file" id="syFile" accept=".json,application/json" multiple hidden>
+    <div class="sub">各項目の共有ボタンで、そのライブセットだけを .json ファイルにして送れます（iPhoneは共有シート／PCはダウンロード）。受け取った .json は「読み込む」で保存済みに追加されます（プリセットの .json も可）。同じ名前は上書きされ、現在の画面は変わりません。</div>
   </div>
   <div class="bar"><button class="ib fnb" aria-label="機能切り替え（長押しでメニュー）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button></div>
 </section>
@@ -264,6 +305,7 @@ html{background:var(--bg)}
     <div class="row"><button class="btn" id="psave">この名前で保存</button></div>
     <label>保存済み</label>
     <div id="pl"></div>
+    <div class="row"><button class="btn g sm" id="pAllOut">すべて書き出し</button><button class="btn g sm" id="pIn">ファイルから読み込む</button></div>
     <div class="row"><button class="btn g" id="pnew">新規</button><button class="btn d" id="pdel">このページを削除</button><button class="btn g" id="cl2">閉じる</button></div>
   </section>
 </div>
@@ -358,18 +400,12 @@ function render(){
     });
     sc.append(d);
   });
-  $('pb').innerHTML='<small>♪</small>';
-  $('pb').append(S.name||'無題のプリセット');
   updHint();
   dots();
 }
 function updHint(){$('hint').textContent=EDIT?'編集モード：パッドをタップして設定':(S.pages.some(pg=>pg.some(p=>p.b))?'':'下の「編集」に切り替えて、パッドに音声を割り当てましょう')}
 const curPage=()=>Math.max(0,Math.min(S.pages.length-1,Math.round($('sc').scrollLeft/($('sc').clientWidth||1))));
-function dots(){
-  const c=curPage(),d=$('dots');d.innerHTML='';
-  S.pages.forEach((_,i)=>{const e=document.createElement('i');e.className='dot'+(i===c?' a':'');d.append(e)});
-  $('pc').textContent=(c+1)+' / '+S.pages.length;
-}
+function dots(){pgUI()}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('s');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('s'),1600)}
 const padOf=el=>S.pages[+el.dataset.p][+el.dataset.i];
 
@@ -449,7 +485,7 @@ $('stopAll').onclick=stopAll;
 
 /* ---------- XY Synth ---------- */
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
-const XY={x:.5,y:.5,id:null,v:null,m:0,raw:0,mouse:0,test:false,h:0,midi:60,f:261.6,sens:'idle',cfg:{lo:48,span:2,hmax:1,vib:.6,snap:false,key:-1,scale:'maj',vw:.35,mv:.8}};
+const XY={x:.5,y:.5,id:null,v:null,m:0,raw:0,test:false,h:0,midi:60,f:261.6,sens:'idle',cfg:{lo:48,span:2,hmax:1,vib:.6,snap:false,key:-1,scale:'maj',vw:.35,mv:.8}};
 const NN=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const nn=m=>{m=Math.round(m);return NN[((m%12)+12)%12]+(Math.floor(m/12)-1)};
 const SCALES={maj:['メジャー',[0,2,4,5,7,9,11]],min:['マイナー',[0,2,3,5,7,8,10]],pmaj:['ペンタ(長)',[0,2,4,7,9]],pmin:['ペンタ(短)',[0,3,5,7,10]],blues:['ブルース',[0,3,5,6,7,10]],dor:['ドリアン',[0,2,3,5,7,9,10]]};
@@ -513,7 +549,7 @@ function reqMotion(){
 }
 function listen(){
   addEventListener('devicemotion',onMotion);
-  if(XY.sens!=='on'){XY.sens='wait';sensUI();setTimeout(()=>{if(XY.sens==='wait'){XY.sens='none';sensUI();toast('センサー信号なし：マウスや揺れテストで代用できます')}},1500)}
+  if(XY.sens!=='on'){XY.sens='wait';sensUI();setTimeout(()=>{if(XY.sens==='wait'){XY.sens='none';sensUI();toast('センサー信号なし：揺れテストで代用できます')}},1500)}
 }
 let pg=null;
 function onMotion(e){
@@ -524,14 +560,8 @@ function onMotion(e){
   if(has(a))v=Math.max(v,Math.hypot(a.x||0,a.y||0,a.z||0)/7);
   else if(has(g)){if(pg)v=Math.max(v,Math.hypot(g.x-pg.x,g.y-pg.y,g.z-pg.z)/6);pg={x:g.x,y:g.y,z:g.z}}
   if(XY.sens!=='on'){XY.sens='on';sensUI()}
-  XY.raw=Math.max(XY.raw,v<.06?0:Math.min(1,v));
+  const DZ=.16;XY.raw=Math.max(XY.raw,v<DZ?0:Math.min(1,(v-DZ)/(1-DZ)));
 }
-let lm=null;
-addEventListener('pointermove',e=>{
-  if(e.pointerType!=='mouse')return;
-  if(lm){const sp=clamp(Math.hypot(e.clientX-lm.x,e.clientY-lm.y)/Math.max(1,e.timeStamp-lm.t)/2.2);if(sp>.08)XY.mouse=Math.max(XY.mouse,sp)}
-  lm={x:e.clientX,y:e.clientY,t:e.timeStamp};
-});
 $('sens').onclick=reqMotion;
 /* edit panel */
 function syncCfg(){
@@ -616,8 +646,8 @@ function draw(cvo){
 }
 function frame(){
   requestAnimationFrame(frame);
-  XY.raw*=.9;XY.mouse*=.9;
-  const tg=Math.max(XY.raw,XY.mouse,XY.test?1:0);
+  XY.raw*=.9;
+  const tg=Math.max(XY.raw,XY.test?1:0);
   XY.m+=(tg>XY.m?.35:.06)*(tg-XY.m);if(XY.m<.01)XY.m=0;
   const v=XY.v;
   if(v){const t=ctx.currentTime;v.lg.gain.setTargetAtTime(vibCents(),t,.04);v.lfo.frequency.setTargetAtTime(4.5+XY.m*3,t,.05)}
@@ -931,8 +961,8 @@ const pgN=m=>m==='sampler'?S.pages.length:PG[m].pages.length;
 const pgI=m=>m==='sampler'?curPage():PG[m].idx;
 function pgUI(){
   document.querySelectorAll('.pgbar').forEach(b=>{
-    const k=b.dataset.k;
-    b.querySelector('.pn').textContent='♪ '+(PG[k].name||'無題のプリセット');
+    const k=b.dataset.k,nm=k==='sampler'?S.name:PG[k].name;
+    b.querySelector('.pn').textContent='♪ '+(nm||'無題のプリセット');
     b.querySelector('.pgt').textContent=(pgI(k)+1)+' / '+pgN(k);
     b.querySelector('.pgd').innerHTML=Array.from({length:pgN(k)},(_,i)=>'<i class="dot'+(i===pgI(k)?' a':'')+'"></i>').join('');
   });
@@ -963,7 +993,6 @@ document.querySelectorAll('.pgbar').forEach(bar=>bar.addEventListener('click',e=
   const k=bar.dataset.k,a=b.dataset.a;
   if(a==='pre')openPreset(k);else if(a==='add')pgAdd(k);
 }));
-$('addPg').onclick=()=>pgAdd('sampler');
 /* ---- プリセット（モードごと） ---- */
 let PM='sampler';
 const pkey=(m,n)=>m==='sampler'?n:m+':'+n;
@@ -983,9 +1012,13 @@ function modeReset(m){
   pgUI();
 }
 function openPreset(m){PM=m;$('pT').textContent='プリセット（'+MN[m]+'）';$('pn').value=modeName(m);listPresets();show('preS')}
+const presetKeys=async()=>{try{return(await dbKeys()).filter(k=>PM==='sampler'?(!k.startsWith('__')&&!k.includes(':')):k.startsWith(PM+':'))}catch(e){return[]}};
+const lsKeys=async()=>{try{return(await dbKeys()).filter(k=>k.startsWith('ls:'))}catch(e){return[]}};
+const SHI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg>';
+function shareBtn(k,disp){const s=document.createElement('button');s.className='sh';s.setAttribute('aria-label','共有');s.innerHTML=SHI;s.onclick=()=>exportKeys([k],disp);return s}
 async function listPresets(){
   const box=$('pl');box.innerHTML='';
-  let keys=[];try{keys=(await dbKeys()).filter(k=>PM==='sampler'?(!k.startsWith('__')&&!k.includes(':')):k.startsWith(PM+':'))}catch(e){}
+  const keys=await presetKeys();
   if(!keys.length){box.innerHTML='<div class="sub">まだありません</div>';return}
   keys.forEach(k=>{
     const disp=PM==='sampler'?k:k.slice(PM.length+1);
@@ -994,10 +1027,9 @@ async function listPresets(){
     a.onclick=async()=>{const o=await dbGet(k);if(o){await modeLoad(PM,o);setModeName(PM,o.name||disp);$('pn').value=modeName(PM);hide();toast('読み込みました')}};
     const d=document.createElement('button');d.textContent='削除';
     d.onclick=()=>twoTap(d,'本当に削除',async()=>{await dbDel(k);listPresets()});
-    r.append(a,d);box.append(r);
+    r.append(a,shareBtn(k,disp),d);box.append(r);
   });
 }
-$('pb').onclick=()=>openPreset('sampler');
 $('psave').onclick=async()=>{
   const name=cleanName($('pn').value.trim()||'無題');
   setModeName(PM,name);
@@ -1029,7 +1061,7 @@ async function lsLoad(o){
 }
 async function listLS(){
   const box=$('lsl');box.innerHTML='';
-  let keys=[];try{keys=(await dbKeys()).filter(k=>k.startsWith('ls:'))}catch(e){}
+  const keys=await lsKeys();
   if(!keys.length){box.innerHTML='<div class="sub">まだありません</div>';return}
   keys.forEach(k=>{
     const disp=k.slice(3),r=document.createElement('div');r.className='pi';
@@ -1037,7 +1069,7 @@ async function listLS(){
     a.onclick=async()=>{const o=await dbGet(k);if(o){await lsLoad(o);$('lsi').value=LSn;listLS();toast('「'+disp+'」を読み込みました')}};
     const d=document.createElement('button');d.textContent='削除';
     d.onclick=()=>twoTap(d,'本当に削除',async()=>{await dbDel(k);listLS()});
-    r.append(a,d);box.append(r);
+    r.append(a,shareBtn(k,disp),d);box.append(r);
   });
 }
 $('lsSave').onclick=async()=>{
@@ -1264,60 +1296,79 @@ addEventListener('keydown',e=>{
   }
 });
 
-/* ================= データのエクスポート / インポート（端末間の移行・バックアップ） =================
-   ・保存済みのライブセット／プリセット／全ページ／音声ファイル、および「いまの環境」を1つの .json にまとめる
-   ・音声データ(ArrayBuffer)は base64 に変換して格納。別の端末・別ブラウザで読み込むと一発で復元 */
-const isSyncKey=k=>typeof k==='string'&&!k.startsWith('__');
+/* ================= 共有：プリセット / ライブセットの書き出し・読み込み =================
+   ・書き出し：保存済みのプリセット or ライブセットを選んで .json に（音声は base64）。iPhoneは共有シート、PCはダウンロード
+   ・読み込み：.json を保存済みの一覧に追加（同名は上書き）。現在の画面はそのまま、あとから呼び出して使う */
 const u8b64=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
 const b64u8=t=>{const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
 const encJ=o=>JSON.stringify(o,(k,v)=>v instanceof ArrayBuffer?{__ab:u8b64(new Uint8Array(v))}:v);
 const decJ=t=>JSON.parse(t,(k,v)=>v&&typeof v==='object'&&typeof v.__ab==='string'?b64u8(v.__ab).buffer:v);
 const isMobile=()=>/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-let EXF=null;
-async function buildExport(){
-  const keys=(await dbKeys()).filter(isSyncKey),items=[];
-  for(const k of keys)items.push({key:k,data:await dbGet(k)});
-  const pack={app:'pocket-sampler',ver:2,exported:new Date().toISOString(),items,current:lsSer()};
-  const d=new Date(),p2=n=>String(n).padStart(2,'0');
-  const name='pocket-sampler-backup-'+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+'-'+p2(d.getHours())+p2(d.getMinutes())+'.json';
-  const blob=new Blob([encJ(pack)],{type:'application/json'});
-  return{file:new File([blob],name,{type:'application/json'}),n:items.length,ls:items.filter(i=>i.key.startsWith('ls:')).length};
+function keyInfo(k){
+  if(k.startsWith('ls:'))return{kind:'liveset',mode:null,name:k.slice(3)};
+  const m=/^(xy|th|ts):([\s\S]*)$/.exec(k);
+  if(m)return{kind:'preset',mode:m[1],name:m[2]};
+  return{kind:'preset',mode:'sampler',name:k};
 }
 function saveFile(f){
   const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;
   document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000);
 }
-async function doExport(){
-  const b=$('syOut');if(b._busy)return;b._busy=true;
+let EXF=null,exBusy=false;
+async function exportKeys(keys,label){
+  if(exBusy)return;
+  if(!keys.length){toast('書き出すデータがありません');return}
+  exBusy=true;
   try{
-    if(!EXF){toast('書き出しファイルを作成しています…');EXF=await buildExport()}
-    const f=EXF.file,info=EXF.n+'件（ライブセット '+EXF.ls+'）・'+(f.size/1048576).toFixed(1)+'MB';
+    const sig=keys.join('\n');
+    if(!EXF||EXF.sig!==sig){
+      toast('書き出しファイルを作成しています…');
+      const items=[];
+      for(const k of keys){const d=await dbGet(k);if(d!=null)items.push(Object.assign(keyInfo(k),{data:d}))}
+      if(!items.length){toast('書き出すデータがありません');return}
+      const d=new Date(),p2=n=>String(n).padStart(2,'0');
+      const safe=String(label||'export').replace(/[\\\/:*?"<>|\s]+/g,'_');
+      const name='pocket-sampler-'+safe+'-'+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+'-'+p2(d.getHours())+p2(d.getMinutes())+'.json';
+      const blob=new Blob([encJ({app:'pocket-sampler',ver:3,exported:d.toISOString(),items})],{type:'application/json'});
+      EXF={sig,file:new File([blob],name,{type:'application/json'}),n:items.length};
+    }
+    const f=EXF.file,info=EXF.n+'件・'+(f.size/1048576).toFixed(1)+'MB';
     if(isMobile()&&navigator.canShare&&navigator.canShare({files:[f]})){
-      try{await navigator.share({files:[f],title:'Pocket Sampler バックアップ'});EXF=null;toast('共有しました：'+info);return}
+      try{await navigator.share({files:[f],title:'Pocket Sampler'});EXF=null;toast('共有しました：'+info);return}
       catch(e){
         if(e&&e.name==='AbortError'){EXF=null;return}
-        if(e&&e.name==='NotAllowedError'){toast('ファイルの準備ができました。もう一度「エクスポート」を押してください');setTimeout(()=>{EXF=null},120000);return}
+        if(e&&e.name==='NotAllowedError'){toast('ファイルの準備ができました。もう一度「共有」を押してください');setTimeout(()=>{EXF=null},120000);return}
       }
     }
     saveFile(f);EXF=null;toast('書き出しました：'+info);
   }catch(e){EXF=null;toast('書き出しに失敗しました')}
-  finally{b._busy=false}
+  finally{exBusy=false}
 }
-async function doImport(f){
-  try{
-    toast('読み込んでいます…');
-    const o=decJ(await f.text());
-    if(!o||o.app!=='pocket-sampler'||!Array.isArray(o.items))throw new Error('format');
-    let n=0;
-    for(const it of o.items){if(isSyncKey(it.key)&&it.data!==undefined){await dbPut(it.key,it.data);n++}}
-    if(o.current)await lsLoad(o.current);        /* いまの環境（全ページ・音声・XY・テルミン設定）も復元 */
-    $('lsi').value=LSn;lsUI();listLS();if($('preS').classList.contains('show'))listPresets();
-    toast(n+'件を読み込み、環境を復元しました');
-  }catch(e){toast('読み込めないファイルです')}
+async function doImport(files){
+  let p=0,l=0,bad=0;
+  toast('読み込んでいます…');
+  for(const f of files){
+    try{
+      const o=decJ(await f.text());
+      if(!o||o.app!=='pocket-sampler'||!Array.isArray(o.items))throw new Error('format');
+      for(const it0 of o.items){
+        if(!it0||it0.data==null||typeof it0.data!=='object')continue;
+        const it=it0.key?Object.assign(keyInfo(String(it0.key)),{data:it0.data}):it0;     /* 旧形式(ver2)の項目も受け付ける */
+        if(String(it.key||it0.key||'').startsWith('__'))continue;
+        const name=cleanName(String(it.name||'').trim()||'無題');
+        if(it.kind==='liveset'){await dbPut('ls:'+name,it.data);l++}
+        else if(it.kind==='preset'&&(it.mode==='sampler'||MN[it.mode])){await dbPut(pkey(it.mode,name),it.data);p++}
+      }
+    }catch(e){bad++}
+  }
+  listLS();if($('preS').classList.contains('show'))listPresets();
+  const t=[];if(l)t.push('ライブセット'+l+'件');if(p)t.push('プリセット'+p+'件');
+  toast(t.length?t.join('・')+'を追加しました'+(bad?'（読めないファイル'+bad+'件）':''):'読み込めるデータがありませんでした');
 }
-$('syOut').onclick=doExport;
-$('syIn').onclick=()=>twoTap($('syIn'),'もう一度タップ（現在の環境が置き換わります）',()=>$('syFile').click());
-$('syFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)doImport(f)};
+$('syFile').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)doImport(fs)};
+$('lsIn').onclick=$('pIn').onclick=()=>$('syFile').click();
+$('lsAllOut').onclick=async()=>exportKeys(await lsKeys(),'livesets');
+$('pAllOut').onclick=async()=>exportKeys(await presetKeys(),MN[PM]+'-presets');
 
 /* ---------- Init ---------- */
 
