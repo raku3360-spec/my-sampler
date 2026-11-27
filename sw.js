@@ -1,7 +1,7 @@
 // オフラインでも起動できるよう、アプリ本体と MediaPipe のファイルをキャッシュします。
 // index.html を更新したら VERSION を上げてください。
-// build: page accent colors, layout in live sets, per-page maracas
-const VERSION = 'sampler-v13';
+// build: illustration (draw -> sound / harmony / rhythm)
+const VERSION = 'sampler-v14';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

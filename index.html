@@ -135,7 +135,7 @@ body.ed #tsov{display:none!important}
 .fni.hv{background:var(--ac);color:var(--on)}
 .fni.hv::before{background:var(--on)}
 .pgd{display:flex;gap:6px;align-items:center}
-#sts,#s0,#s2{touch-action:pan-y}
+#sts,#s0,#s2,#sil{touch-action:pan-y}
 @keyframes pgInL{from{transform:translateX(28px);opacity:.25}to{transform:none;opacity:1}}
 @keyframes pgInR{from{transform:translateX(-28px);opacity:.25}to{transform:none;opacity:1}}
 .pgL{animation:pgInL .22s ease-out}.pgR{animation:pgInR .22s ease-out}
@@ -246,6 +246,10 @@ input[type=range]{accent-color:var(--pa,var(--ac))}
 /* オーバービュー：レイアウトボタンは右上 */
 #ovLay{top:calc(env(safe-area-inset-top,0px) + 9px);right:14px;left:auto;bottom:auto;width:76px;height:46px;gap:2px;white-space:nowrap}
 #ovLay svg{width:18px;height:18px}
+
+/* ---- v14: イラスト ---- */
+#ilw{position:relative;width:100%;height:100%;background:var(--card);border-radius:22px;box-shadow:var(--sh);overflow:hidden;touch-action:none;will-change:transform}
+#cvi{position:absolute;inset:0;width:100%;height:100%}
 </style>
 </head>
 <body>
@@ -347,10 +351,33 @@ input[type=range]{accent-color:var(--pa,var(--ac))}
   </div>
   <div class="bar"><button class="ib fnb" aria-label="オーバービュー（長押し）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg></button><div class="mode" id="mode2"><button data-m="play" class="on">▶ 演奏</button><button data-m="edit">✎ 編集</button></div><button class="ib sensb" id="sens" aria-label="モーションセンサー"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4.5 9v6M19.5 9v6"/></svg></button></div>
 </section>
+<section class="scr" id="sil">
+  <div class="pgbar" data-k="il"><button class="pn ed" data-a="pre"></button><div class="pc2"><span class="pgd"></span><span class="pgt"></span><button class="ed acb" data-a="ac" aria-label="アクセントカラー"><i></i></button></div></div>
+  <div class="xyw"><div id="ilw"><canvas id="cvi"></canvas></div></div>
+  <div class="xed" id="xedi">
+    <div class="mts" style="--c:2">
+      <div class="mt"><span>PLAYHEAD</span><i><b id="mI1"></b></i><em id="vI1"></em></div>
+      <div class="mt"><span>ACTIVITY</span><i><b id="mI2"></b></i><em id="vI2"></em></div>
+    </div>
+    <div class="sub">なぞると音が鳴り、描いた線は再生バーが通るたびに演奏されます。縦線＝和音／横線＝連打／角張る線＝鋭い音／丸い線＝やわらかい音／点＝打楽器／閉じた図形＝コード。上ほど高音、ゆっくり描くほど強く鳴ります。</div>
+    <div class="sg">
+      <div class="sl"><label>音域 <span id="lIs"></span></label><input type="range" id="cIs" min="1" max="4" step="1"></div>
+      <div class="sl"><label>最低音 <span id="lIl"></span></label><input type="range" id="cIl" min="24" max="72" step="1"></div>
+      <div class="sl"><label>テンポ <span id="lIb"></span></label><input type="range" id="cIb" min="60" max="180" step="1"></div>
+      <div class="sl"><label>ループ長 <span id="lIr"></span></label><input type="range" id="cIr" min="1" max="4" step="1"></div>
+      <div class="sl"><label>音量 <span id="lIv"></span></label><input type="range" id="cIv" min="0" max="1" step="0.01"></div>
+      <div class="seg" id="ilSub" style="align-self:end"><button data-v="2">8分</button><button data-v="4">16分</button></div>
+    </div>
+    <div class="kk"><label>キー<span id="lIK"></span></label><div class="chips c7" id="cIK"></div></div>
+    <div class="kk"><label>スケール</label><div class="chips c3" id="cISc"></div></div>
+    <div class="sg"><button class="btn g sm" id="ilLive"></button><button class="btn d sm" id="ilClr">描画をすべて消去</button></div>
+  </div>
+  <div class="bar"><button class="ib fnb" aria-label="オーバービュー（長押し）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg></button><div class="mode" id="mode6"><button data-m="play" class="on">▶ 演奏</button><button data-m="edit">✎ 編集</button></div><button class="ib" id="ilUndo" aria-label="ひとつ戻す">↶</button><button class="ib" id="ilRun" aria-label="再生バーの停止/再開">❚❚</button></div>
+</section>
 <section class="scr" id="s3">
   <div class="lsw">
     <h3>LIVE SET</h3>
-    <div class="sub">アプリ全体（サンプラー・XYパッド・テルミン・テルミン式サンプラー）の状態を、ライブセットとして保存・呼び出しできます。</div>
+    <div class="sub">アプリ全体（サンプラー・XYパッド・テルミン・テルミン式サンプラー・マラカス式サンプラー・イラスト）の状態を、ライブセットとして保存・呼び出しできます。</div>
     <label>現在のライブセット <span id="lsn"></span></label>
     <input type="text" id="lsi" placeholder="ライブセット名" maxlength="30">
     <div class="row"><button class="btn" id="lsSave">この名前で保存</button><button class="btn g" id="lsNew">新規（初期化）</button></div>
@@ -452,7 +479,7 @@ function stopAll(){S.pages.forEach(pg=>pg.forEach(stop))}
 
 /* ---------- State ---------- */
 const ACP=['','#ff4d6d','#ff9f1c','#ffe14d','#3ddc84','#22d3ee','#4d9dff','#a78bfa','#ff6ad5'];
-const ACSEC={sampler:'s1',xy:'s2',th:'s0',ts:'sts',mr:'smr'};
+const ACSEC={sampler:'s1',xy:'s2',th:'s0',ts:'sts',mr:'smr',il:'sil'};
 let ACm='sampler';
 const VMD={block:'モノ・先優先：鳴っている間は次の音を無視します。',cut:'モノ・後優先：次の音で前の音を止めて鳴らします。',poly:'ポリ：音を重ねて鳴らします。'};
 const padFix=(pad,src)=>{if(!src||!src.vm)pad.vm=(src&&src.poly)?'poly':'cut';return pad};
@@ -764,7 +791,7 @@ function frame(){
   XY.m+=(tg>XY.m?.35:.06)*(tg-XY.m);if(XY.m<.01)XY.m=0;
   const v=XY.v;
   if(v){const t=ctx.currentTime;v.lg.gain.setTargetAtTime(vibCents(),t,.04);v.lfo.frequency.setTargetAtTime(4.5+XY.m*3,t,.05)}
-  thFrame();mrFrame();
+  thFrame();mrFrame();ilFrame();
   if(!vis)return;
   draw();if(EDIT&&++fr%3===0)meters();
 }
@@ -772,12 +799,12 @@ try{new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting},{threshold
 /* screen switching */
 /* mode (shared by both screens) */
 function setMode(ed){
-  EDIT=ed;syncPh();stopAll();tsStopAll();mrStopAll();hide();$('tsg').classList.toggle('edit',EDIT);
+  EDIT=ed;syncPh();stopAll();tsStopAll();mrStopAll();ilStop();hide();$('tsg').classList.toggle('edit',EDIT);
   sc.classList.toggle('edit',EDIT);document.body.classList.toggle('ed',EDIT);
   document.querySelectorAll('.mode button').forEach(x=>x.classList.toggle('on',(x.dataset.m==='edit')===EDIT));
-  updHint();if(EDIT){meters();thMeters();tsMeters();mrMeters()}
+  updHint();if(EDIT){meters();thMeters();tsMeters();mrMeters();ilMeters()}
 }
-['mode','mode2','mode3','mode4','mode5'].forEach(id=>$(id).onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m==='edit')});
+['mode','mode2','mode3','mode4','mode5','mode6'].forEach(id=>$(id).onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m==='edit')});
 calc();syncCfg();sensUI();refreshCol();meters();requestAnimationFrame(frame);
 if(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission!=='function')listen();
 
@@ -1045,14 +1072,16 @@ const goS1=()=>{const v=$('v');v.scrollTop=$('s1').getBoundingClientRect().top-v
 goS1();addEventListener('load',goS1);
 
 /* ================= 共通：ページ / プリセット / ライブセット ================= */
-const MN={sampler:'サンプラー',xy:'XYパッド',th:'テルミン',ts:'テルミン式サンプラー',mr:'マラカス式サンプラー'};
+const MN={sampler:'サンプラー',xy:'XYパッド',th:'テルミン',ts:'テルミン式サンプラー',mr:'マラカス式サンプラー',il:'イラスト'};
 const xyDef=()=>({lo:48,span:2,hmax:1,vib:.6,snap:false,key:-1,scale:'maj',vw:.35,mv:.8});
 const thDef=()=>({lo:48,span:3,hmax:1,vib:.6,vw:.35,vol:.5,mv:.8});
 const tsCfgDef=()=>({base:.8,dist:.8,shake:.5});
 const tsNew=()=>({pads:Array.from({length:N},blank),cfg:tsCfgDef(),name:'',ac:''});
 const mrDef=()=>({ac:'',armed:true,n:'',d:null,vm:'poly',vol:.8,thr:.3,dyn:.8,gap:90,cut:false});
 const mrNew=()=>Object.assign(mrDef(),{b:null,name:''});
-const PG={xy:{pages:[XY.cfg],idx:0,name:''},th:{pages:[TH.cfg],idx:0,name:''},ts:{pages:[tsNew()],idx:0,name:''},mr:{pages:[mrNew()],idx:0,name:''}};
+const ilDef=()=>({ac:'',name:'',lo:48,span:3,key:0,scale:'pmin',vol:.8,bpm:100,bars:2,sub:4,live:true});
+const ilNew=()=>Object.assign(ilDef(),{strokes:[]});
+const PG={xy:{pages:[XY.cfg],idx:0,name:''},th:{pages:[TH.cfg],idx:0,name:''},ts:{pages:[tsNew()],idx:0,name:''},mr:{pages:[mrNew()],idx:0,name:''},il:{pages:[ilNew()],idx:0,name:''}};
 const xySer=()=>({name:PG.xy.name,idx:PG.xy.idx,pages:PG.xy.pages});
 const thSer=()=>({name:PG.th.name,idx:PG.th.idx,pages:PG.th.pages});
 const tsSer=()=>({name:PG.ts.name,idx:PG.ts.idx,pages:PG.ts.pages.map(p=>({ac:p.ac||'',name:p.name||'',cfg:p.cfg,pads:p.pads.map(serPad)}))});
@@ -1081,13 +1110,13 @@ async function tsSetState(o){
 }
 function saveMode(m){
   if(m==='sampler'||m==='ts')autosave();
-  else if(m==='mr')mrSave();
+  else if(m==='mr')mrSave();else if(m==='il')ilSave();
   else dbPut(m==='xy'?'__xy__':'__th__',m==='xy'?xySer():thSer()).catch(()=>{});
 }
 /* ---- ページ ---- */
 const pgN=m=>m==='sampler'?S.pages.length:PG[m].pages.length;
 const pgI=m=>m==='sampler'?curPage():PG[m].idx;
-function pgUI(){pgUI0();['sampler','xy','th','ts','mr'].forEach(accApply)}
+function pgUI(){pgUI0();['sampler','xy','th','ts','mr','il'].forEach(accApply)}
 function pgUI0(){
   document.querySelectorAll('.pgbar').forEach(b=>{
     const k=b.dataset.k,nm=pgName(k);
@@ -1102,13 +1131,14 @@ function pgSet(m,i){
   if(m==='xy'){xyStop();XY.cfg=P.pages[i];syncCfg();calc();meters()}
   else if(m==='th'){TH.cfg=P.pages[i];syncTH()}
   else if(m==='ts'){TSs.hov=-1;tsRender()}
+  else if(m==='il')ilSync();
   else mrSync();
   pgUI();saveMode(m);
 }
 function pgAdd(m){
   if(pgN(m)>=MAXP){toast('ページは'+MAXP+'個までです');return}
   if(m==='sampler'){S.pages.push(blankPage());S.names.push('');render();sc.scrollTo({left:sc.scrollWidth,behavior:'smooth'});autosave();return}
-  const P=PG[m];const np=m==='ts'?tsNew():m==='mr'?mrNew():JSON.parse(JSON.stringify(P.pages[P.idx]));if(m==='xy'||m==='th'){np._n='';np._ac=''}P.pages.push(np);
+  const P=PG[m];const np=m==='ts'?tsNew():m==='mr'?mrNew():m==='il'?ilNew():JSON.parse(JSON.stringify(P.pages[P.idx]));if(m==='xy'||m==='th'){np._n='';np._ac=''}P.pages.push(np);
   pgSet(m,P.pages.length-1);
 }
 function pgDel(m){
@@ -1144,6 +1174,7 @@ function modeSer(m){
   const p=PG[m].pages[PG[m].idx];
   if(m==='xy'||m==='th')return{name,cfg:JSON.parse(JSON.stringify(p))};
   if(m==='ts')return{name,ac:p.ac||'',cfg:p.cfg,pads:p.pads.map(serPad)};
+  if(m==='il')return ilPageSer(p);
   return mrPageSer(p);
 }
 /* 旧形式（モード全体のプリセット）は先頭ページだけを取り込む */
@@ -1177,6 +1208,8 @@ async function modeLoad(m,o){
     const i=PG.ts.idx;PG.ts.pages[i].pads.forEach(stop);
     PG.ts.pages[i]={pads:await buildPads(o.pads),cfg:Object.assign(tsCfgDef(),o.cfg||{}),name,ac:o.ac||''};
     TSs.hov=-1;tsRender();
+  }else if(m==='il'){
+    ilStop();PG.il.pages[PG.il.idx]=Object.assign(ilBuild(o),{name});ilSync();
   }else{
     mrStopAll();const p=await mrBuild(o);p.name=name;PG.mr.pages[PG.mr.idx]=p;mrSync();
   }
@@ -1223,14 +1256,14 @@ $('pdel').onclick=()=>{
 /* ---- ライブセット（アプリ全体の保存） ---- */
 let LSn='';
 const lsUI=()=>{$('lsn').textContent=LSn||'未保存'};
-const lsSer=()=>({ver:1,name:LSn,sampler:serialize(),xy:xySer(),th:thSer(),ts:tsSer(),mr:mrSer(),lay:JSON.parse(JSON.stringify(LAY))});
+const lsSer=()=>({ver:1,name:LSn,sampler:serialize(),xy:xySer(),th:thSer(),ts:tsSer(),mr:mrSer(),il:ilSer(),lay:JSON.parse(JSON.stringify(LAY))});
 async function lsLoad(o){
-  stopAll();tsStopAll();xyStop();mrStopAll();
+  stopAll();tsStopAll();xyStop();mrStopAll();ilStop();
   if(o.sampler)await load(o.sampler);
-  setXYState(o.xy);setTHState(o.th);await tsSetState(o.ts);if(o.mr)await mrSetState(o.mr);
+  setXYState(o.xy);setTHState(o.th);await tsSetState(o.ts);if(o.mr)await mrSetState(o.mr);await ilSetState(o.il);
   if(o.lay)setLay(o.lay);
   LSn=o.name||'';lsUI();pgUI();
-  autosave();saveMode('xy');saveMode('th');saveMode('mr');dbPut('__ls__',LSn).catch(()=>{});
+  autosave();saveMode('xy');saveMode('th');saveMode('mr');saveMode('il');dbPut('__ls__',LSn).catch(()=>{});
 }
 async function listLS(){
   const box=$('lsl');box.innerHTML='';
@@ -1253,8 +1286,8 @@ $('lsSave').onclick=async()=>{
 };
 $('lsNew').onclick=()=>twoTap($('lsNew'),'もう一度タップで初期化',()=>{
   stopAll();tsStopAll();
-  mrStopAll();S={names:[''],pages:[blankPage()]};render();setXYState({pages:[xyDef()]});setTHState({pages:[thDef()]});tsSetState({pages:[]});mrSetState({pages:[]});setLay(null);
-  LSn='';$('lsi').value='';lsUI();autosave();saveMode('xy');saveMode('th');dbPut('__ls__','').catch(()=>{});toast('初期化しました');
+  mrStopAll();S={names:[''],pages:[blankPage()]};render();setXYState({pages:[xyDef()]});setTHState({pages:[thDef()]});tsSetState({pages:[]});mrSetState({pages:[]});ilSetState({pages:[]});setLay(null);
+  LSn='';$('lsi').value='';lsUI();autosave();saveMode('xy');saveMode('th');saveMode('mr');saveMode('il');dbPut('__ls__','').catch(()=>{});toast('初期化しました');
 });
 /* ================= テルミン式サンプラー ================= */
 const TSs={hov:-1,level:.8,zf:0,bst:1,bus:null};
@@ -1344,17 +1377,18 @@ dbGet('__ls__').then(n=>{LSn=n||'';lsUI()}).catch(()=>{});
 tsRender();pgUI();lsUI();
 dbGet('__lay__').then(o=>{if(o){LAY=normLay(o);applyLay(null);goHome()}}).catch(()=>{});
 dbGet('__mr__').then(c=>{if(c)mrSetState(c)}).catch(()=>{});
+dbGet('__il__').then(c=>{if(c)ilSetState(c)}).catch(()=>{});
 
 /* ================= オーバービュー / レイアウト =================
    ・左下のボタンを「長押し」→ 全ページのマス目を表示。指を離した位置のマス目へジャンプ（単押しでは開かない）
    ・長押ししたままレイアウトボタンの上で離す → レイアウトモード（ページの入れ替え・機能の入れ替え・機能の表示/非表示） */
-const FNAME={smr:'マラカス式サンプラー',sts:'テルミン式サンプラー',s0:'テルミン',s1:'サンプラー',s2:'XYパッド',s3:'ライブセット管理'};
-const MODE_OF={smr:'mr',sts:'ts',s0:'th',s1:'sampler',s2:'xy',s3:null};
-const DEF_ORDER=['smr','sts','s0','s1','s2','s3'];
+const FNAME={smr:'マラカス式サンプラー',sts:'テルミン式サンプラー',s0:'テルミン',s1:'サンプラー',s2:'XYパッド',sil:'イラスト',s3:'ライブセット管理'};
+const MODE_OF={smr:'mr',sts:'ts',s0:'th',s1:'sampler',s2:'xy',sil:'il',s3:null};
+const DEF_ORDER=['smr','sts','s0','s1','s2','sil','s3'];
 let LAY={order:DEF_ORDER.slice(),hidden:{}};
 const normLay=o=>{
   const ord=((o&&o.order)||[]).filter(i=>DEF_ORDER.includes(i));
-  DEF_ORDER.forEach(i=>{if(!ord.includes(i))ord.push(i)});
+  DEF_ORDER.forEach(i=>{if(!ord.includes(i)){const k=ord.indexOf('s2');k>=0?ord.splice(k+1,0,i):ord.push(i)}});
   const h={};if(o&&o.hidden)DEF_ORDER.forEach(i=>{if(o.hidden[i]&&i!=='s3')h[i]=true});
   return{order:[...new Set(ord)],hidden:h};
 };
@@ -1363,7 +1397,7 @@ const fnCur=()=>{const v=$('v'),ids=visIds();return ids[clamp(Math.round(v.scrol
 const saveLay=()=>dbPut('__lay__',LAY).catch(()=>{});
 const canAdd=m=>EDIT&&pgN(m)<MAXP;
 function newPage(m){
-  const P=PG[m];if(m==='ts')return tsNew();if(m==='mr')return mrNew();
+  const P=PG[m];if(m==='ts')return tsNew();if(m==='mr')return mrNew();if(m==='il')return ilNew();
   const c=JSON.parse(JSON.stringify(P.pages[P.idx]));c._n='';c._ac='';return c;
 }
 function nearVis(id){
@@ -1541,6 +1575,7 @@ function ghostDraw(kind,cfg,cv){
     const sv={cfg:XY.cfg,v:XY.v,pts:PTS.xy};XY.cfg=cfg;XY.v=null;PTS.xy=[];calc();draw(cv);
     XY.cfg=sv.cfg;XY.v=sv.v;PTS.xy=sv.pts;calc();
   }else if(kind==='mr'){mrDraw(cv,true)
+  }else if(kind==='il'){ilDraw(cv,true,cfg)
   }else{
     const sv={cfg:TH.cfg,v:TH.v,hr:TH.hr,pts:PTS.th};TH.cfg=cfg;TH.v=null;TH.hr=null;PTS.th=[];thCalc();thDraw(cv);
     TH.cfg=sv.cfg;TH.v=sv.v;TH.hr=sv.hr;PTS.th=sv.pts;thCalc();
@@ -1599,6 +1634,7 @@ function swipeArea(secId,mode,stageId,skip,kind){
 swipeArea('sts','ts','tsw','.sheet','ts');
 swipeArea('s0','th','th','.sheet','th');
 swipeArea('smr','mr','mrw','.sheet','mr');
+swipeArea('sil','il','ilw','#ilw','il');   /* 描画面はタッチ演奏のため対象外：バーや下のパネルでスワイプ */
 swipeArea('s2','xy','xy','#xy','xy');   /* XYパッド上はタッチ演奏のため対象外：ページ表示バーや下のパネルでスワイプ */
 
 (function(){
@@ -1633,7 +1669,7 @@ addEventListener('keydown',e=>{
   if(e.target.closest&&e.target.closest('input,textarea,select'))return;
   const id=fnCur();
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
-    const m={smr:'mr',sts:'ts',s0:'th',s1:'sampler',s2:'xy'}[id];if(!m)return;
+    const m={smr:'mr',sts:'ts',s0:'th',s1:'sampler',s2:'xy',sil:'il'}[id];if(!m)return;
     const n=pgI(m)+(e.key==='ArrowRight'?1:-1);if(n<0||n>pgN(m)||(n===pgN(m)&&!canAdd(m)))return;
     if(n===pgN(m)&&m!=='sampler')pgAdd(m);else pgSet(m,n);e.preventDefault();
   }else if(e.key==='ArrowUp'||e.key==='ArrowDown'){
@@ -1652,7 +1688,7 @@ const decJ=t=>JSON.parse(t,(k,v)=>v&&typeof v==='object'&&typeof v.__ab==='strin
 const isMobile=()=>/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function keyInfo(k){
   if(k.startsWith('ls:'))return{kind:'liveset',mode:null,name:k.slice(3)};
-  const m=/^(xy|th|ts|mr):([\s\S]*)$/.exec(k);
+  const m=/^(xy|th|ts|mr|il):([\s\S]*)$/.exec(k);
   if(m)return{kind:'preset',mode:m[1],name:m[2]};
   return{kind:'preset',mode:'sampler',name:k};
 }
@@ -1850,6 +1886,220 @@ function mrDraw0(cvo,ghost){
 }
 
 mrSync();
+
+/* ================= イラスト（手描き → 音・ハーモニー・リズム） =================
+   なぞった線は「ストローク」として残り、再生バー（プレイヘッド）が通るたびに演奏される。
+   ・高さ→音程（スケールに吸着）／縦に長い線→和音（アルペジオ）／横に長い線→ステップごとの連打
+   ・角の多さ→音色（丸い=サイン／やや角張る=ノコギリ／ギザギザ=矩形）／描く速さ→明るさと強さ／点→短い打楽器音
+   ・閉じた図形→コード（大きいほど強く・長い。ページのキー／スケールに沿って3〜4和音） */
+const IL={run:true,vis:false,head:0,step:-1,tn:performance.now(),id:null,cur:null,pt:0,sp:0,crv:0,dir:null,lv:null,bus:null,nv:0,lvl:0,fx:[]};
+let ilT=0,ilf=0;
+const curIL=()=>PG.il.pages[PG.il.idx];
+const ilPageSer=p=>({ac:p.ac||'',name:p.name||'',lo:p.lo,span:p.span,key:p.key,scale:p.scale,vol:p.vol,bpm:p.bpm,bars:p.bars,sub:p.sub,live:p.live,strokes:p.strokes.map(s=>({p:s.p}))});
+const ilSer=()=>({idx:PG.il.idx,pages:PG.il.pages.map(ilPageSer)});
+function ilSave(){clearTimeout(ilT);ilT=setTimeout(()=>dbPut('__il__',ilSer()).catch(()=>{}),500)}
+/* ストロークの特徴量：長さ・角の密度(cr)・閉じているか・外接矩形・面積・平均速度 */
+function ilAn(f){
+  const P=[];for(let i=0;i<f.length;i+=3){const l=P[P.length-1];if(!l||Math.hypot(f[i]-l[0],f[i+1]-l[1])>.03)P.push([f[i],f[i+1],f[i+2]])}
+  const L=[f[f.length-3],f[f.length-2],f[f.length-1]],l=P[P.length-1];if(l[0]!==L[0]||l[1]!==L[1])P.push(L);
+  let len=0,cor=0,x0=1,y0=1,x1=0,y1=0,sp=0,ar=0;
+  P.forEach((q,i)=>{
+    x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1]);sp+=q[2];
+    if(i){const p=P[i-1];len+=Math.hypot(q[0]-p[0],q[1]-p[1]);ar+=p[0]*q[1]-q[0]*p[1]}
+    if(i>1){const p=P[i-1],o=P[i-2];let d=Math.abs(Math.atan2(q[1]-p[1],q[0]-p[0])-Math.atan2(p[1]-o[1],p[0]-o[0]));if(d>Math.PI)d=2*Math.PI-d;if(d>.9)cor++}
+  });
+  const e=Math.hypot(P[0][0]-L[0],P[0][1]-L[1]);
+  return{P,len,cr:cor/Math.max(.2,len),closed:P.length>6&&len>.3&&e<.09,bb:[x0,y0,x1,y1],ar:Math.abs(ar)/2,cx:(x0+x1)/2,cy:(y0+y1)/2,sp:sp/P.length};
+}
+function ilBuild(o){
+  const p=Object.assign(ilNew(),o||{});
+  p.strokes=((o&&o.strokes)||[]).filter(s=>s&&s.p&&s.p.length>=3).map(s=>Object.assign({p:s.p},ilAn(s.p)));
+  return p;
+}
+function ilSetState(o){
+  ilStop();
+  const pages=((o&&o.pages)||[]).map(ilBuild);if(!pages.length)pages.push(ilNew());
+  PG.il={pages,idx:Math.min((o&&o.idx)||0,pages.length-1),name:''};
+  ilSync();pgUI();
+}
+/* 音程：y → MIDI → スケールに吸着 */
+const ilIn=(c,m)=>SCALES[c.scale][1].includes(((Math.round(m)-c.key)%12+12)%12);
+const ym=(c,y)=>c.lo+c.span*12*(1-y);
+function qm(c,m){const r=Math.round(m);let b=r,bd=99;for(let q=r-6;q<=r+6;q++){const d=Math.abs(q-m);if(ilIn(c,q)&&d<bd){bd=d;b=q}}return b}
+function up(c,m,n){while(n>0){m++;if(ilIn(c,m))n--}return m}
+/* 線がステップ区間 [a,b) を横切る部分の高さ範囲と速度 */
+function ilBin(P,a,b){
+  let lo=9,hi=-1,sp=0,n=0;
+  for(let i=1;i<P.length;i++){
+    const p=P[i-1],q=P[i];if(Math.max(p[0],q[0])<a||Math.min(p[0],q[0])>=b)continue;
+    let t0=0,t1=1;const dx=q[0]-p[0];
+    if(Math.abs(dx)>1e-6){const ta=(a-p[0])/dx,tb=(b-p[0])/dx;t0=Math.max(0,Math.min(ta,tb));t1=Math.min(1,Math.max(ta,tb));if(t0>t1)continue}
+    const ya=p[1]+(q[1]-p[1])*t0,yb=p[1]+(q[1]-p[1])*t1;lo=Math.min(lo,ya,yb);hi=Math.max(hi,ya,yb);sp+=(p[2]+q[2])/2;n++;
+  }
+  return n?{lo,hi,sp:sp/n}:null;
+}
+/* --- 音 --- */
+function ilBus(){
+  if(IL.bus)return;ac();IL.bus=ctx.createGain();
+  const d=ctx.createDelay(1),f=ctx.createGain(),w=ctx.createGain();d.delayTime.value=.28;f.gain.value=.34;w.gain.value=.22;
+  IL.bus.connect(master);IL.bus.connect(d);d.connect(f);f.connect(d);d.connect(w);w.connect(master);
+}
+function ilNote(o){
+  if(IL.nv>24)return;ilBus();
+  const t=ctx.currentTime+(o.at||0),os=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter(),v=o.v*.28;
+  os.type=o.ty;os.frequency.value=440*Math.pow(2,(o.m-69)/12);
+  f.type='lowpass';f.frequency.setValueAtTime(o.pl?600+(o.br||.5)*4000:2500+(o.br||0)*1500,t);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+(o.att||.01));
+  if(o.pl){f.frequency.setTargetAtTime(300,t,o.d/3);g.gain.setTargetAtTime(0,t+.012,o.d/3)}
+  else{g.gain.setValueAtTime(v,t+o.d);g.gain.setTargetAtTime(0,t+o.d,.12)}
+  os.connect(f);f.connect(g);g.connect(IL.bus);os.start(t);os.stop(t+o.d+.9);
+  IL.nv++;IL.lvl=Math.min(1,IL.lvl+.4*o.v);
+  os.onended=()=>{IL.nv--;try{os.disconnect();g.disconnect()}catch(e){}};
+}
+const ilFx=(x,y)=>{if(IL.fx.length<60)IL.fx.push({x,y,a:1})};
+function ilFire(c,k,N,sd){
+  const a=k/N,b=(k+1)/N;
+  c.strokes.forEach(s=>{
+    if(s.closed){
+      if(Math.floor(s.bb[0]*N)!==k)return;
+      const r=qm(c,ym(c,s.cy)),ch=[r,up(c,r,2),up(c,r,4)];if(s.ar>.06)ch.push(up(c,r,6));
+      ch.forEach((m,i)=>ilNote({m,v:.5+.5*Math.min(1,s.ar*6),d:Math.max(sd*2,(s.bb[2]-s.bb[0])*N*sd),ty:'triangle',att:.06,at:i*.012}));
+      ilFx(s.cx,s.cy);return;
+    }
+    const q=ilBin(s.P,a,b);if(!q)return;
+    const ty=s.cr>1.5?'square':s.cr>.4?'sawtooth':s.len<.06?'triangle':'sine',pl=ty!=='sine';
+    const ys=q.hi-q.lo<.12?[(q.lo+q.hi)/2]:[q.lo,(q.lo+q.hi)/2,q.hi];
+    [...new Set(ys.map(y=>qm(c,ym(c,y))))].forEach((m,i)=>ilNote({m,v:.45+.55*(1-q.sp*.6),d:pl?sd*.9:sd*1.8,ty,pl,br:q.sp,at:i*.03}));
+    ilFx((a+b)/2,(q.lo+q.hi)/2);
+  });
+}
+function ilStep(c,dt){
+  const per=c.bars*4*60/c.bpm,N=c.bars*4*c.sub;
+  IL.head=(IL.head+dt/per)%1;
+  if(!ctx||ctx.state!=='running'||!c.strokes.length){IL.step=-1;return}
+  const k=Math.floor(IL.head*N);if(IL.step<0)IL.step=(k+N-1)%N;
+  let g=0;while(IL.step!==k&&g++<N){IL.step=(IL.step+1)%N;ilFire(c,IL.step,N,per/N)}
+}
+/* --- ペンに追従する音 --- */
+function ilLiveStart(c){
+  if(!c.live)return;ilBus();
+  const o=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+  o.type='triangle';f.type='lowpass';f.frequency.value=1200;g.gain.value=0;o.connect(f);f.connect(g);g.connect(IL.bus);o.start();IL.lv={o,f,g};
+}
+function ilLiveSet(c,y,sp){
+  const v=IL.lv;if(!v)return;const t=ctx.currentTime;
+  v.o.frequency.setTargetAtTime(440*Math.pow(2,(qm(c,ym(c,y))-69)/12),t,.02);
+  v.f.frequency.setTargetAtTime(500+sp*3500,t,.05);v.g.gain.setTargetAtTime(.06+.2*(1-.6*sp),t,.04);
+  v.o.type=IL.crv>.5?'sawtooth':'triangle';
+}
+function ilLiveEnd(){
+  const v=IL.lv;if(!v)return;IL.lv=null;v.g.gain.setTargetAtTime(0,ctx.currentTime,.05);
+  setTimeout(()=>{try{v.o.stop();v.o.disconnect();v.g.disconnect()}catch(e){}},400);
+}
+function ilStop(){ilLiveEnd();IL.id=null;IL.cur=null}
+/* --- タッチ入力 --- */
+const ilEl=$('ilw');
+const ilXY=e=>{const r=ilEl.getBoundingClientRect();return[clamp((e.clientX-r.left)/r.width),clamp((e.clientY-r.top)/r.height),r]};
+ilEl.addEventListener('pointerdown',e=>{
+  if(IL.id!=null)return;e.preventDefault();ac();IL.id=e.pointerId;try{ilEl.setPointerCapture(e.pointerId)}catch(_){}
+  const[x,y]=ilXY(e),c=curIL();
+  IL.cur=[+x.toFixed(3),+y.toFixed(3),0];IL.pt=performance.now();IL.sp=0;IL.crv=0;IL.dir=null;
+  ilLiveStart(c);ilLiveSet(c,y,0);
+});
+ilEl.addEventListener('pointermove',e=>{
+  if(e.pointerId!==IL.id||!IL.cur)return;
+  const[x,y,r]=ilXY(e),f=IL.cur,n=f.length,dx=(x-f[n-3])*r.width,dy=(y-f[n-2])*r.height,d=Math.hypot(dx,dy);
+  if(d<5)return;
+  const now=performance.now();IL.sp=IL.sp*.6+.4*clamp(d/Math.max(1,now-IL.pt)/1.8);IL.pt=now;
+  const ang=Math.atan2(dy,dx);
+  if(IL.dir!=null){let da=Math.abs(ang-IL.dir);if(da>Math.PI)da=2*Math.PI-da;IL.crv=IL.crv*.85+(da>.9?.15:0)}
+  IL.dir=ang;f.push(+x.toFixed(3),+y.toFixed(3),+IL.sp.toFixed(2));
+  if(f.length>1800)return;
+  ilLiveSet(curIL(),y,IL.sp);
+});
+function ilEnd(e){
+  if(e.pointerId!==IL.id)return;
+  const f=IL.cur,c=curIL();IL.id=null;IL.cur=null;ilLiveEnd();if(!f)return;
+  if(f.length<6)f.push(+(Math.min(1,f[0]+.006)).toFixed(3),f[1],.2);      /* タップ＝点 */
+  c.strokes.push(Object.assign({p:f},ilAn(f)));if(c.strokes.length>40)c.strokes.shift();
+  ilSave();
+}
+['pointerup','pointercancel','lostpointercapture'].forEach(t=>ilEl.addEventListener(t,ilEnd));
+ilEl.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)ilStop()});
+/* --- 編集パネル --- */
+function ilSync(){
+  const p=curIL(),pc=v=>Math.round(v*100)+'%';
+  $('cIs').value=p.span;$('cIl').value=p.lo;$('cIb').value=p.bpm;$('cIr').value=p.bars;$('cIv').value=p.vol;
+  $('lIs').textContent=p.span+'oct（'+nn(p.lo)+'〜'+nn(p.lo+p.span*12)+'）';$('lIl').textContent=nn(p.lo);
+  $('lIb').textContent=p.bpm+' BPM';$('lIr').textContent=p.bars+'小節';$('lIv').textContent=pc(p.vol);
+  $('lIK').textContent=NN[p.key]+' '+SCALES[p.scale][0];
+  document.querySelectorAll('#cIK .chip').forEach(b=>b.classList.toggle('on',+b.dataset.k===p.key));
+  document.querySelectorAll('#cISc .chip').forEach(b=>b.classList.toggle('on',b.dataset.s===p.scale));
+  [...$('ilSub').children].forEach(b=>b.classList.toggle('on',+b.dataset.v===p.sub));
+  $('ilLive').textContent='ペン追従音: '+(p.live?'ON':'OFF');$('ilLive').classList.toggle('on',p.live);
+  $('ilRun').textContent=IL.run?'❚❚':'▶';
+  IL.step=-1;
+}
+function ilMeters(){setM('I1',IL.head*100,Math.round(IL.head*100)+'%');setM('I2',IL.lvl*100,IL.nv+' voices')}
+[['cIs','span'],['cIl','lo'],['cIb','bpm'],['cIr','bars'],['cIv','vol']].forEach(a=>$(a[0]).oninput=e=>{curIL()[a[1]]=+e.target.value;ilSync();ilSave()});
+$('cIK').innerHTML=NN.map((n,i)=>'<button class="chip" data-k="'+i+'">'+n+'</button>').join('');
+$('cISc').innerHTML=Object.keys(SCALES).map(k=>'<button class="chip" data-s="'+k+'">'+SCALES[k][0]+'</button>').join('');
+$('cIK').onclick=e=>{const b=e.target.closest('.chip');if(b){curIL().key=+b.dataset.k;ilSync();ilSave()}};
+$('cISc').onclick=e=>{const b=e.target.closest('.chip');if(b){curIL().scale=b.dataset.s;ilSync();ilSave()}};
+$('ilSub').onclick=e=>{const b=e.target.closest('button');if(b){curIL().sub=+b.dataset.v;ilSync();ilSave()}};
+$('ilLive').onclick=()=>{const p=curIL();p.live=!p.live;ilSync();ilSave()};
+$('ilClr').onclick=()=>twoTap($('ilClr'),'もう一度タップで消去',()=>{curIL().strokes=[];IL.fx=[];ilSave();toast('描画を消去しました')});
+$('ilUndo').onclick=()=>{const c=curIL();if(c.strokes.length){c.strokes.pop();ilSave()}};
+$('ilRun').onclick=()=>{IL.run=!IL.run;ilSync();toast(IL.run?'再生バー：動作中':'再生バー：停止中')};
+try{new IntersectionObserver(es=>{IL.vis=es[es.length-1].isIntersecting;if(!IL.vis)ilStop()},{threshold:.3}).observe($('sil'))}catch(e){IL.vis=true}
+function ilFrame(){
+  const now=performance.now(),dt=Math.min(.1,(now-IL.tn)/1000);IL.tn=now;
+  IL.lvl*=.92;IL.fx.forEach(f=>f.a-=.04);IL.fx=IL.fx.filter(f=>f.a>0);
+  if(!IL.vis)return;
+  const c=curIL();
+  if(IL.bus)IL.bus.gain.setTargetAtTime(c.vol,ctx.currentTime,.05);
+  if(IL.run)ilStep(c,dt);
+  ilDraw();if(EDIT&&++ilf%3===0)ilMeters();
+}
+/* --- ビジュアライザー（モノトーン＋ページのアクセント色） --- */
+function ilDraw(cvo,ghost,pgx){const sv=COL.ac,p=pgx||curIL();COL.ac=p.ac||sv;try{ilDraw0(cvo,ghost,p)}finally{COL.ac=sv}}
+function ilDraw0(cvo,ghost,c){
+  const cv=cvo||$('cvi'),g=cv.getContext('2d'),W=cv.clientWidth,H=cv.clientHeight,dpr=Math.min(2,devicePixelRatio||1);
+  if(!W||!H)return;
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+  g.setTransform(dpr,0,0,dpr,0,0);g.globalAlpha=1;g.setLineDash([]);g.shadowBlur=0;g.clearRect(0,0,W,H);hud(g,W,H,.55);
+  const sp=c.span*12;g.font='600 10px '+FONT;g.textBaseline='alphabetic';g.textAlign='left';g.lineCap='round';g.lineJoin='round';
+  for(let m=Math.ceil(c.lo);m<=c.lo+sp;m++){
+    if(!ilIn(c,m))continue;
+    const y=(1-(m-c.lo)/sp)*H,rt=((m-c.key)%12+12)%12===0;
+    g.strokeStyle=rt?COL.ac:COL.line;g.globalAlpha=rt?.5:.7;g.lineWidth=rt?1.5:1;g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();
+    if(rt){g.globalAlpha=1;g.fillStyle=COL.sub;g.fillText(nn(m),8,y-4)}
+  }
+  c.strokes.forEach(s=>{
+    g.beginPath();s.P.forEach((q,i)=>{const x=q[0]*W,y=q[1]*H;i?g.lineTo(x,y):g.moveTo(x,y)});
+    g.strokeStyle=COL.ac;g.lineWidth=s.len<.06?8:2+(1-s.sp)*3;
+    if(s.closed){g.closePath();g.globalAlpha=1;g.fillStyle=rgba(COL.ac,.12);g.fill()}
+    g.globalAlpha=.9;g.stroke();
+  });
+  if(!ghost&&IL.cur){
+    const f=IL.cur;g.beginPath();for(let i=0;i<f.length;i+=3){const x=f[i]*W,y=f[i+1]*H;i?g.lineTo(x,y):g.moveTo(x,y)}
+    g.strokeStyle=COL.ac;g.globalAlpha=1;g.lineWidth=3.5;g.stroke();
+  }
+  if(!ghost){
+    const x=IL.head*W;g.strokeStyle=COL.ac;g.lineWidth=2;
+    for(let k=0;k<6;k++){g.globalAlpha=(k?.35*(1-k/6):.9)*(IL.run?1:.35);g.beginPath();g.moveTo(x-k*5,0);g.lineTo(x-k*5,H);g.stroke()}
+    IL.fx.forEach(f=>{g.globalAlpha=f.a;g.lineWidth=2;g.beginPath();g.arc(f.x*W,f.y*H,6+(1-f.a)*34,0,7);g.stroke()});
+  }
+  g.globalAlpha=1;g.textAlign='left';
+  g.fillStyle=COL.ink;g.font='700 13px '+FONT;g.fillText(NN[c.key]+' '+SCALES[c.scale][0],16,38);
+  g.fillStyle=COL.sub;g.font='600 11px '+FONT;g.fillText(c.bpm+' BPM · '+c.bars+'小節',16,54);
+  if(ghost)return;
+  if(!c.strokes.length&&!IL.cur){g.textAlign='center';g.fillText('なぞって描くと音が鳴ります',W/2,H/2)}
+  if(!IL.run){g.textAlign='right';g.fillText('❚❚ PAUSE',W-16,H-22)}
+  g.textAlign='left';
+}
+ilSync();
 
 /* ================= ページ別アクセントカラー ================= */
 function onColor(c){const n=parseInt(c.slice(1),16);return (0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))/255>.6?'#0a0a0b':'#ffffff'}
