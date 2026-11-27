@@ -1,7 +1,7 @@
 // オフラインでも起動できるよう、アプリ本体と MediaPipe のファイルをキャッシュします。
 // index.html を更新したら VERSION を上げてください。
-// build: collect (record -> trim -> WAV / MP3 export)
-const VERSION = 'sampler-v15';
+// build: collect + granular effect (record -> trim -> granular -> WAV / MP3 export)
+const VERSION = 'sampler-v16';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

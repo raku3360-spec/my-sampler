@@ -264,6 +264,11 @@ input[type=range]{accent-color:var(--pa,var(--ac))}
 .fxr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .fxr .chip{opacity:.4;border:1px dashed var(--line)}
 #clEd .sg{margin-top:10px}
+.fxp{padding:12px;border-radius:14px;background:var(--bg)}
+.fxh{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--sub)}
+.fxh .chip{width:auto;padding:0 18px;background:var(--card)}
+.fxh .chip.on{background:var(--ac);color:var(--on)}
+.fxp .sub{margin-top:8px}
 </style>
 </head>
 <body>
@@ -424,8 +429,17 @@ input[type=range]{accent-color:var(--pa,var(--ac))}
         <div class="sl"><label>終了 <span id="lEe"></span></label><input type="range" id="edE" min="0" max="1000" step="1" value="1000"></div>
       </div>
       <div class="row"><button class="btn" id="edPlay">▶ 試聴</button><button class="btn g" id="edSave">保存</button></div>
-      <label>エフェクト（準備中）</label>
-      <div class="fxr" id="edFx"></div>
+      <label>エフェクト</label>
+      <div class="fxp">
+        <div class="fxh"><span>GRANULAR</span><button class="chip" id="grOn">OFF</button></div>
+        <div class="sg">
+          <div class="sl"><label>粒のサイズ <span id="lGs"></span></label><input type="range" id="grSz" min="10" max="200" step="1"></div>
+          <div class="sl"><label>発生密度 <span id="lGd"></span></label><input type="range" id="grDn" min="2" max="100" step="1"></div>
+          <div class="sl"><label>ばらつき <span id="lGp"></span></label><input type="range" id="grSp" min="0" max="1" step="0.01"></div>
+          <div class="sl"><label>ウェット量 <span id="lGm"></span></label><input type="range" id="grMx" min="0" max="1" step="0.01"></div>
+        </div>
+        <div class="sub">ONの間は試聴・WAV/MP3書き出し・サンプラーへ・保存に反映されます（保存すると音源に焼き込まれ、OFFに戻ります）。</div>
+      </div>
       <label>書き出し</label>
       <div class="row" style="margin-top:0"><button class="btn g sm" id="edWav">WAV</button><button class="btn g sm" id="edMp3">MP3</button><button class="btn g sm" id="edPad">サンプラーへ</button></div>
       <div class="row"><button class="btn g sm" id="edBack">戻る</button><button class="btn d sm" id="edDel">削除</button></div>
@@ -2181,8 +2195,28 @@ $('acC').oninput=e=>setAcc(e.target.value);
    ・ライブセットには含めない（録音は端末内に独立して保存） */
 const LAME_URL='https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js';
 const CL_MAX=180;
-const FXREG=[['eq','EQ'],['rev','リバーブ'],['dly','ディレイ'],['pit','ピッチ'],['nrm','ノーマライズ'],['fad','フェード']];
-const FXPROC={};   /* 将来：FXPROC.rev=(pcm,sr,params)=>新しいPCM を追加し、RC.fx.push({id:'rev',p:{}}) で適用 */
+const FXPROC={};   /* エフェクト追加：FXPROC.id=(pcm,sr,params)=>新しいPCM を定義し、fxChain() に {id,p} を返させる */
+/* --- グラニュラー：音をハン窓の粒に分け、位置・タイミング・ピッチを散らして重ね直す（固定シードなので試聴と書き出しが同じ結果） --- */
+const GR={on:false,size:60,dens:30,spread:.4,mix:.7};
+const fxChain=()=>GR.on&&GR.mix>0?[{id:'gran',p:GR}]:[];
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+FXPROC.gran=(pcm,sr,p)=>{
+  const n=pcm.length,R=rng(12345),gl=Math.max(32,Math.round(p.size/1000*sr)),step=sr/Math.max(1,p.dens);
+  const win=new Float32Array(gl);for(let i=0;i<gl;i++)win[i]=.5-.5*Math.cos(2*Math.PI*i/(gl-1));
+  const wet=new Float32Array(n),gain=1/Math.sqrt(Math.max(1,gl/step*.5)),scat=p.spread*sr*.4;
+  for(let t=-gl;t<n;t+=step){
+    const o=Math.floor(t+(R()*2-1)*p.spread*step*.5),c=o+gl/2+(R()*2-1)*scat,rate=Math.pow(2,(R()*2-1)*p.spread*2/12),s0=c-gl/2*rate;
+    for(let i=0;i<gl;i++){
+      const oi=o+i;if(oi<0||oi>=n)continue;
+      const sp=s0+i*rate,j=Math.floor(sp);if(j<0||j>=n-1)continue;
+      const f=sp-j;wet[oi]+=(pcm[j]*(1-f)+pcm[j+1]*f)*win[i]*gain;
+    }
+  }
+  const m=p.mix,out=new Float32Array(n);let pk=0;
+  for(let i=0;i<n;i++){const v=pcm[i]*(1-m)+wet[i]*m;out[i]=v;const a=Math.abs(v);if(a>pk)pk=a}
+  if(pk>1)for(let i=0;i<n;i++)out[i]/=pk;
+  return out;
+};
 const RC={st:'idle',rec:null,chunks:[],stream:null,src:null,an:null,t0:0,lv:[],pcm:null,sr:44100,pk:null,pg:1,s:0,e:1,pl:null,key:null,fx:[],busy:false};
 const fmtT=t=>{t=Math.max(0,Math.floor(t*10)/10);const m=Math.floor(t/60),s=t-m*60;return String(m).padStart(2,'0')+':'+(s<10?'0':'')+s.toFixed(1)};
 const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return (d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())};
@@ -2264,11 +2298,11 @@ const clView=v=>{$('clRec').style.display=v==='rec'?'':'none';$('clEd').style.di
 function edOut(){
   const n=RC.pcm.length,a=Math.floor(RC.s*n),b=Math.max(a+1,Math.floor(RC.e*n));
   let o=RC.pcm.slice(a,b);
-  for(const f of RC.fx){const p=FXPROC[f.id];if(p)o=p(o,RC.sr,f.p)||o}
+  for(const f of fxChain()){const p=FXPROC[f.id];if(p)o=p(o,RC.sr,f.p)||o}
   return o;
 }
 function edOpen(b,name,key,fx){
-  edStopPl();RC.pcm=toMono(b);RC.sr=b.sampleRate;RC.pk=mkPeaks(RC.pcm);RC.s=0;RC.e=1;RC.key=key;RC.fx=fx||[];
+  edStopPl();RC.pcm=toMono(b);RC.sr=b.sampleRate;RC.pk=mkPeaks(RC.pcm);RC.s=0;RC.e=1;RC.key=key;RC.fx=[];GR.on=false;grUI();
   $('edNm').value=name;$('edS').value=0;$('edE').value=1000;
   clView('ed');edUI();requestAnimationFrame(edDraw);
 }
@@ -2306,16 +2340,23 @@ function edPlay(){
 $('edPlay').onclick=edPlay;
 $('edS').oninput=e=>{let v=+e.target.value/1000;if(v>RC.e-.01){v=Math.max(0,RC.e-.01);e.target.value=Math.round(v*1000)}RC.s=v;edStopPl();edUI();edDraw()};
 $('edE').oninput=e=>{let v=+e.target.value/1000;if(v<RC.s+.01){v=Math.min(1,RC.s+.01);e.target.value=Math.round(v*1000)}RC.e=v;edStopPl();edUI();edDraw()};
-$('edFx').innerHTML=FXREG.map(f=>'<button class="chip" data-f="'+f[0]+'">'+f[1]+'</button>').join('');
-$('edFx').onclick=e=>{if(e.target.closest('.chip'))toast('エフェクトは準備中です')};
+function grUI(){
+  const pc=v=>Math.round(v*100)+'%';
+  $('grSz').value=GR.size;$('grDn').value=GR.dens;$('grSp').value=GR.spread;$('grMx').value=GR.mix;
+  $('lGs').textContent=GR.size+'ms';$('lGd').textContent=GR.dens+'/秒';$('lGp').textContent=pc(GR.spread);$('lGm').textContent=pc(GR.mix);
+  $('grOn').textContent=GR.on?'ON':'OFF';$('grOn').classList.toggle('on',GR.on);
+}
+$('grOn').onclick=()=>{GR.on=!GR.on;edStopPl();grUI()};
+[['grSz','size'],['grDn','dens'],['grSp','spread'],['grMx','mix']].forEach(a=>$(a[0]).oninput=e=>{GR[a[1]]=+e.target.value;edStopPl();grUI()});
+grUI();
 const edName=()=>cleanName($('edNm').value.trim()||'無題');
 async function edSave(){
   if(!RC.pcm)return;
   const name=edName(),o=edOut(),d=wavEnc(o,RC.sr),key='rec:'+name;
   try{
-    await dbPut(key,{ver:1,name,d,t:Date.now(),fx:RC.fx});
+    await dbPut(key,{ver:1,name,d,t:Date.now(),fx:[]});
     if(RC.key&&RC.key!==key)await dbDel(RC.key).catch(()=>{});
-    RC.key=key;RC.pcm=o;RC.pk=mkPeaks(o);RC.s=0;RC.e=1;$('edS').value=0;$('edE').value=1000;$('edNm').value=name;
+    RC.key=key;RC.pcm=o;GR.on=false;grUI();RC.pk=mkPeaks(o);RC.s=0;RC.e=1;$('edS').value=0;$('edE').value=1000;$('edNm').value=name;
     edStopPl();edUI();edDraw();toast('「'+name+'」を保存しました');
   }catch(e){toast('保存に失敗しました')}
 }
