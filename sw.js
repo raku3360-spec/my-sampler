@@ -1,7 +1,7 @@
 // オフラインでも起動できるよう、アプリ本体と MediaPipe のファイルをキャッシュします。
 // index.html を更新したら VERSION を上げてください。
-// build: illustration (draw -> sound / harmony / rhythm)
-const VERSION = 'sampler-v14';
+// build: collect (record -> trim -> WAV / MP3 export)
+const VERSION = 'sampler-v15';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -23,8 +23,8 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  // MediaPipe（CDN）：初回取得時にキャッシュ → 2回目以降はオフラインでも動作
-  if (url.hostname === 'cdn.jsdelivr.net' && url.pathname.includes('/@mediapipe/')) {
+  // MediaPipe / lamejs（CDN）：初回取得時にキャッシュ → 2回目以降はオフラインでも動作
+  if (url.hostname === 'cdn.jsdelivr.net' && (url.pathname.includes('/@mediapipe/') || url.pathname.includes('/lamejs@'))) {
     e.respondWith(
       caches.match(req).then(hit => hit || fetch(req).then(res => {
         if (res && (res.ok || res.type === 'opaque')) {
