@@ -227,12 +227,31 @@ html{background:var(--bg)}
 #ovLay svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #ovLay.hv{background:var(--ac);border-color:var(--ac);color:var(--on)}
 #ovw.lay #ovLay{display:none}
+
+/* ---- v13: ページ別アクセントカラー（--pa）。未設定なら従来の白 ---- */
+.dot.a{background:var(--pa,var(--ac))}
+.pad.dn,.pad.on{background:var(--pa,var(--ac));border-color:var(--pa,var(--ac));color:var(--pon,var(--on))}
+.pad.dn .num,.pad.on .num,.pad.dn .tg,.pad.on .tg{color:var(--pon,var(--on))}
+.pad.has .tg{color:var(--pa,var(--ac))}
+.mode button.on,.chip.on,.btn.on,.ib.on{background:var(--pa,var(--ac));color:var(--pon,var(--on))}
+.seg button.on{color:var(--pa,var(--ac))}
+.mt b{background:var(--pa,var(--ac))}
+input[type=range]{accent-color:var(--pa,var(--ac))}
+.pgbar{box-shadow:inset 0 -2px 0 var(--pa,transparent)}
+.acb i{display:block;width:16px;height:16px;margin:auto;border-radius:3px;border:2px solid var(--pa,var(--sub));background:var(--pa,transparent)}
+.swg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.swg button{height:44px;border-radius:6px;border:2px solid var(--line);font-size:11px;font-weight:700;color:var(--sub);background:var(--bg)}
+.swg button.on{border-color:var(--ink)}
+#acC{width:100%;height:44px;padding:2px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
+/* オーバービュー：レイアウトボタンは右上 */
+#ovLay{top:calc(env(safe-area-inset-top,0px) + 9px);right:14px;left:auto;bottom:auto;width:76px;height:46px;gap:2px;white-space:nowrap}
+#ovLay svg{width:18px;height:18px}
 </style>
 </head>
 <body>
 <div id="v">
 <section class="scr" id="smr">
-  <div class="pgbar" data-k="mr"><button class="pn ed" data-a="pre"></button><div class="pc2"><span class="pgd"></span><span class="pgt"></span></div></div>
+  <div class="pgbar" data-k="mr"><button class="pn ed" data-a="pre"></button><div class="pc2"><span class="pgd"></span><span class="pgt"></span><button class="ed acb" data-a="ac" aria-label="アクセントカラー"><i></i></button></div></div>
   <div class="xyw"><div id="mrw"><canvas id="cvm"></canvas></div></div>
   <div class="xed" id="xedm">
     <div class="mts" style="--c:2">
@@ -256,7 +275,7 @@ html{background:var(--bg)}
   <div class="bar"><button class="ib fnb" aria-label="オーバービュー（長押し）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg></button><div class="mode" id="mode5"><button data-m="play" class="on">▶ 演奏</button><button data-m="edit">✎ 編集</button></div><button class="ib sensb" id="sens4" aria-label="モーションセンサー"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4.5 9v6M19.5 9v6"/></svg></button></div>
 </section>
 <section class="scr" id="sts">
-  <div class="pgbar" data-k="ts"><button class="pn ed" data-a="pre"></button><div class="pc2"><span class="pgd"></span><span class="pgt"></span></div></div>
+  <div class="pgbar" data-k="ts"><button class="pn ed" data-a="pre"></button><div class="pc2"><span class="pgd"></span><span class="pgt"></span><button class="ed acb" data-a="ac" aria-label="アクセントカラー"><i></i></button></div></div>
   <div class="xyw"><div id="tsw"><div id="tsg"></div><canvas id="tsc"></canvas><div id="tsov"><p id="tsmsg"></p><button class="btn" id="tsCam" style="width:auto;padding:12px 22px"></button></div></div></div>
   <div class="xed" id="xed3">
     <div class="mts" style="--c:2">
@@ -273,7 +292,7 @@ html{background:var(--bg)}
   <div class="bar"><button class="ib fnb" aria-label="オーバービュー（長押し）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg></button><div class="mode" id="mode4"><button data-m="play" class="on">▶ 演奏</button><button data-m="edit">✎ 編集</button></div><button class="ib" id="tsMute" aria-label="全ミュート">■</button><button class="ib sensb" id="sens3" aria-label="モーションセンサー"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4.5 9v6M19.5 9v6"/></svg></button></div>
 </section>
 <section class="scr" id="s0">
-  <div class="pgbar" data-k="th"><button class="pn ed" data-a="pre"></button><div class="pc2"><span class="pgd"></span><span class="pgt"></span></div></div>
+  <div class="pgbar" data-k="th"><button class="pn ed" data-a="pre"></button><div class="pc2"><span class="pgd"></span><span class="pgt"></span><button class="ed acb" data-a="ac" aria-label="アクセントカラー"><i></i></button></div></div>
   <div class="xyw"><div id="th"><canvas id="cv2"></canvas><video id="vid" playsinline muted autoplay></video><div id="thst"></div>
     <div id="thov"><h3>テルミン風 空間演奏</h3><p id="thmsg"></p><p>手のひらをカメラに向けて動かします。<br>上下＝ピッチ（下ほど高い） ／ 左＝倍音が増える ／ 近づく＝音が大きくなる<br>手が外れると自動でミュートされます。</p>
       <button class="btn" id="ovCam">カメラを許可する</button></div></div></div>
@@ -299,13 +318,13 @@ html{background:var(--bg)}
   <div class="bar"><button class="ib fnb" aria-label="オーバービュー（長押し）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg></button><div class="mode" id="mode3"><button data-m="play" class="on">▶ 演奏</button><button data-m="edit">✎ 編集</button></div><button class="ib" id="camb" aria-label="カメラのオン/オフ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg></button><button class="ib sensb" id="sens2" aria-label="モーションセンサー"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4.5 9v6M19.5 9v6"/></svg></button></div>
 </section>
 <section class="scr" id="s1">
-<div class="pgbar" data-k="sampler"><button class="pn ed" data-a="pre"></button><div class="pc2"><span class="pgd"></span><span class="pgt"></span></div></div>
+<div class="pgbar" data-k="sampler"><button class="pn ed" data-a="pre"></button><div class="pc2"><span class="pgd"></span><span class="pgt"></span><button class="ed acb" data-a="ac" aria-label="アクセントカラー"><i></i></button></div></div>
 <p id="hint"></p>
 <main class="sc" id="sc"></main>
 <div class="bar"><button class="ib fnb" aria-label="オーバービュー（長押し）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg></button><div class="mode" id="mode"><button data-m="play" class="on">▶ 演奏</button><button data-m="edit">✎ 編集</button></div><button class="ib" id="stopAll" aria-label="全停止">■</button></div>
 </section>
 <section class="scr" id="s2">
-  <div class="pgbar" data-k="xy"><button class="pn ed" data-a="pre"></button><div class="pc2"><span class="pgd"></span><span class="pgt"></span></div></div>
+  <div class="pgbar" data-k="xy"><button class="pn ed" data-a="pre"></button><div class="pc2"><span class="pgd"></span><span class="pgt"></span><button class="ed acb" data-a="ac" aria-label="アクセントカラー"><i></i></button></div></div>
   <div class="xyw"><div id="xy"><canvas id="cv"></canvas></div></div>
   <div class="xed" id="xed">
     <div class="mts" style="--c:3">
@@ -363,6 +382,13 @@ html{background:var(--bg)}
     <label>音量 <span id="vv"></span></label>
     <input type="range" id="vol" min="0" max="1" step="0.01">
     <div class="row"><button class="btn g" id="test">試聴</button><button class="btn d" id="clr">削除</button><button class="btn g" id="cl1">閉じる</button></div>
+  </section>
+  <section class="sheet" id="acS">
+    <h3>アクセントカラー</h3>
+    <div class="sub" style="margin:-4px 0 10px">表示中の1ページの色です。ベースはモノトーンのまま、ボタン・パッド・ビジュアライザー・オーバービューの縁に使われます。</div>
+    <div class="swg" id="swg"></div>
+    <label>カスタム色</label><input type="color" id="acC" value="#ffffff">
+    <div class="row"><button class="btn g" id="cl3">閉じる</button></div>
   </section>
   <section class="sheet" id="preS">
     <h3 id="pT">プリセット</h3>
@@ -425,13 +451,16 @@ function stop(pad){
 function stopAll(){S.pages.forEach(pg=>pg.forEach(stop))}
 
 /* ---------- State ---------- */
+const ACP=['','#ff4d6d','#ff9f1c','#ffe14d','#3ddc84','#22d3ee','#4d9dff','#a78bfa','#ff6ad5'];
+const ACSEC={sampler:'s1',xy:'s2',th:'s0',ts:'sts',mr:'smr'};
+let ACm='sampler';
 const VMD={block:'モノ・先優先：鳴っている間は次の音を無視します。',cut:'モノ・後優先：次の音で前の音を止めて鳴らします。',poly:'ポリ：音を重ねて鳴らします。'};
 const padFix=(pad,src)=>{if(!src||!src.vm)pad.vm=(src&&src.poly)?'poly':'cut';return pad};
 const blank=()=>({n:'',d:null,mode:'full',loop:false,vm:'cut',vol:0.8,b:null,vs:[],el:null});
 const serPad=p=>({n:p.n,d:p.d,mode:p.mode,loop:p.loop,vol:p.vol,vm:p.vm});
 const isOn=p=>!!(p.vs&&p.vs.length);
 const blankPage=()=>Array.from({length:N},blank);
-function serialize(){return{names:S.names,pages:S.pages.map(pg=>pg.map(serPad))}}
+function serialize(){return{accs:S.pages.map(pg=>pg.acc||''),names:S.names,pages:S.pages.map(pg=>pg.map(serPad))}}
 async function load(o){
   stopAll();
   const pages=[];
@@ -442,7 +471,7 @@ async function load(o){
       if(pad.d)pad.b=await decode(pad.d).catch(()=>null);
       row.push(pad);
     }
-    pages.push(row);
+    row.acc=(o.accs||[])[pages.length]||'';pages.push(row);
   }
   const pgs=pages.length?pages:[blankPage()],nm=(o.names||[]).slice(0,pgs.length);if(!o.names&&o.name)nm[0]=o.name;while(nm.length<pgs.length)nm.push('');
   S={names:nm,pages:pgs};
@@ -458,7 +487,7 @@ function updPad(pad){
   el.querySelector('.tg').textContent=pad.b?((pad.mode==='hold'?'HOLD':'FULL')+(pad.loop?' ∞ LOOP':' · ONE')+(pad.vm==='poly'?' · POLY':pad.vm==='block'?' · LOCK':'')):'';
 }
 function buildPg(p){
-  const pg=S.pages[p],d=document.createElement('div');d.className='pg';
+  const pg=S.pages[p],d=document.createElement('div');d.className='pg';accVar(d,pg.acc);
   pg.forEach((pad,i)=>{
     const el=document.createElement('div');el.className='pad';el.dataset.p=p;el.dataset.i=i;
     el.innerHTML='<span class="num"></span><span class="nm"></span><span class="tg"></span>';
@@ -523,10 +552,10 @@ sc.addEventListener('click',e=>{
 
 
 /* ---------- Sheets ---------- */
-function show(id){$('ov').classList.add('show');$('setS').classList.toggle('show',id==='setS');$('preS').classList.toggle('show',id==='preS')}
+function show(id){$('ov').classList.add('show');$('setS').classList.toggle('show',id==='setS');$('preS').classList.toggle('show',id==='preS');$('acS').classList.toggle('show',id==='acS')}
 function hide(){$('ov').classList.remove('show');if(cur){stop(cur.pad);cur=null}}
 $('ov').addEventListener('click',e=>{if(e.target.id==='ov')hide()});
-$('cl1').onclick=$('cl2').onclick=hide;
+$('cl1').onclick=$('cl2').onclick=$('cl3').onclick=hide;
 
 function syncSet(){
   const p=cur.pad;
@@ -685,7 +714,8 @@ addEventListener('resize',refreshCol);
 try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',refreshCol)}catch(e){}
 let ph=0,buf=null,vis=false,fr=0;
 const FONT='-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif';
-function draw(cvo){
+function draw(cvo){const sv=COL.ac;COL.ac=XY.cfg._ac||sv;try{draw0(cvo)}finally{COL.ac=sv}}
+function draw0(cvo){
   const cv=cvo||$('cv'),g=cv.getContext('2d'),W=cv.clientWidth,H=cv.clientHeight,dpr=Math.min(2,devicePixelRatio||1),c=XY.cfg;
   if(!W||!H)return;
   if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
@@ -945,7 +975,8 @@ function harmFx(g,o){
   g.restore();
 }
 /* --- visualizer (monochrome) --- */
-function thDraw(cvo){
+function thDraw(cvo){const sv=COL.ac;COL.ac=TH.cfg._ac||sv;try{thDraw0(cvo)}finally{COL.ac=sv}}
+function thDraw0(cvo){
   const cv=cvo||$('cv2'),g=cv.getContext('2d'),W=cv.clientWidth,H=cv.clientHeight,dpr=Math.min(2,devicePixelRatio||1),c=TH.cfg;
   if(!W||!H)return;
   if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
@@ -1018,13 +1049,13 @@ const MN={sampler:'サンプラー',xy:'XYパッド',th:'テルミン',ts:'テ�
 const xyDef=()=>({lo:48,span:2,hmax:1,vib:.6,snap:false,key:-1,scale:'maj',vw:.35,mv:.8});
 const thDef=()=>({lo:48,span:3,hmax:1,vib:.6,vw:.35,vol:.5,mv:.8});
 const tsCfgDef=()=>({base:.8,dist:.8,shake:.5});
-const tsNew=()=>({pads:Array.from({length:N},blank),cfg:tsCfgDef(),name:''});
-const mrDef=()=>({n:'',d:null,vm:'poly',vol:.8,thr:.3,dyn:.8,gap:90,cut:false});
+const tsNew=()=>({pads:Array.from({length:N},blank),cfg:tsCfgDef(),name:'',ac:''});
+const mrDef=()=>({ac:'',armed:true,n:'',d:null,vm:'poly',vol:.8,thr:.3,dyn:.8,gap:90,cut:false});
 const mrNew=()=>Object.assign(mrDef(),{b:null,name:''});
 const PG={xy:{pages:[XY.cfg],idx:0,name:''},th:{pages:[TH.cfg],idx:0,name:''},ts:{pages:[tsNew()],idx:0,name:''},mr:{pages:[mrNew()],idx:0,name:''}};
 const xySer=()=>({name:PG.xy.name,idx:PG.xy.idx,pages:PG.xy.pages});
 const thSer=()=>({name:PG.th.name,idx:PG.th.idx,pages:PG.th.pages});
-const tsSer=()=>({name:PG.ts.name,idx:PG.ts.idx,pages:PG.ts.pages.map(p=>({name:p.name||'',cfg:p.cfg,pads:p.pads.map(serPad)}))});
+const tsSer=()=>({name:PG.ts.name,idx:PG.ts.idx,pages:PG.ts.pages.map(p=>({ac:p.ac||'',name:p.name||'',cfg:p.cfg,pads:p.pads.map(serPad)}))});
 function setXYState(o){
   xyStop();
   const pages=((o&&o.pages)||[]).map(c=>Object.assign(xyDef(),c));if(!pages.length)pages.push(xyDef());
@@ -1042,7 +1073,7 @@ async function tsSetState(o){
   for(const pg of ((o&&o.pages)||[])){
     const pads=[];
     for(let i=0;i<N;i++){const pad=padFix(Object.assign(blank(),(pg.pads||[])[i]||{}),(pg.pads||[])[i]);pad.vs=[];pad.el=null;if(pad.d)pad.b=await decode(pad.d).catch(()=>null);pads.push(pad)}
-    pages.push({pads,cfg:Object.assign(tsCfgDef(),pg.cfg||{}),name:pg.name||''});
+    pages.push({pads,cfg:Object.assign(tsCfgDef(),pg.cfg||{}),name:pg.name||'',ac:pg.ac||''});
   }
   if(!pages.length)pages.push(tsNew());
   PG.ts={pages,idx:Math.min((o&&o.idx)||0,pages.length-1),name:(o&&o.name)||''};
@@ -1056,7 +1087,8 @@ function saveMode(m){
 /* ---- ページ ---- */
 const pgN=m=>m==='sampler'?S.pages.length:PG[m].pages.length;
 const pgI=m=>m==='sampler'?curPage():PG[m].idx;
-function pgUI(){
+function pgUI(){pgUI0();['sampler','xy','th','ts','mr'].forEach(accApply)}
+function pgUI0(){
   document.querySelectorAll('.pgbar').forEach(b=>{
     const k=b.dataset.k,nm=pgName(k);
     b.querySelector('.pn').textContent='♪ '+(nm||'無題のプリセット');
@@ -1076,7 +1108,7 @@ function pgSet(m,i){
 function pgAdd(m){
   if(pgN(m)>=MAXP){toast('ページは'+MAXP+'個までです');return}
   if(m==='sampler'){S.pages.push(blankPage());S.names.push('');render();sc.scrollTo({left:sc.scrollWidth,behavior:'smooth'});autosave();return}
-  const P=PG[m];const np=m==='ts'?tsNew():m==='mr'?mrNew():JSON.parse(JSON.stringify(P.pages[P.idx]));if(m==='xy'||m==='th')np._n='';P.pages.push(np);
+  const P=PG[m];const np=m==='ts'?tsNew():m==='mr'?mrNew():JSON.parse(JSON.stringify(P.pages[P.idx]));if(m==='xy'||m==='th'){np._n='';np._ac=''}P.pages.push(np);
   pgSet(m,P.pages.length-1);
 }
 function pgDel(m){
@@ -1089,7 +1121,7 @@ function pgDel(m){
 document.querySelectorAll('.pgbar').forEach(bar=>bar.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   const k=bar.dataset.k,a=b.dataset.a;
-  if(a==='pre')openPreset(k);else if(a==='add')pgAdd(k);
+  if(a==='pre')openPreset(k);else if(a==='ac')openAccent(k);
 }));
 /* ---- プリセット（表示中の1ページ単位で保存・読み込み） ---- */
 let PM='sampler';
@@ -1108,10 +1140,10 @@ function setModeName(m,n){
 }
 function modeSer(m){
   const name=pgName(m);
-  if(m==='sampler')return{name,pads:S.pages[curPage()].map(serPad)};
+  if(m==='sampler')return{name,ac:S.pages[curPage()].acc||'',pads:S.pages[curPage()].map(serPad)};
   const p=PG[m].pages[PG[m].idx];
   if(m==='xy'||m==='th')return{name,cfg:JSON.parse(JSON.stringify(p))};
-  if(m==='ts')return{name,cfg:p.cfg,pads:p.pads.map(serPad)};
+  if(m==='ts')return{name,ac:p.ac||'',cfg:p.cfg,pads:p.pads.map(serPad)};
   return mrPageSer(p);
 }
 /* 旧形式（モード全体のプリセット）は先頭ページだけを取り込む */
@@ -1133,7 +1165,7 @@ async function modeLoad(m,o){
   o=normPreset(m,o);const name=o.name||'';
   if(m==='sampler'){
     const c=curPage();S.pages[c].forEach(stop);
-    S.pages[c]=await buildPads(o.pads);S.names[c]=name;
+    {const row=await buildPads(o.pads);row.acc=o.ac||'';S.pages[c]=row;S.names[c]=name}
     render();sc.scrollTo({left:c*sc.clientWidth});
   }else if(m==='xy'){
     xyStop();const c=Object.assign(xyDef(),o.cfg||{});c._n=name;
@@ -1143,7 +1175,7 @@ async function modeLoad(m,o){
     PG.th.pages[PG.th.idx]=c;TH.cfg=c;syncTH();
   }else if(m==='ts'){
     const i=PG.ts.idx;PG.ts.pages[i].pads.forEach(stop);
-    PG.ts.pages[i]={pads:await buildPads(o.pads),cfg:Object.assign(tsCfgDef(),o.cfg||{}),name};
+    PG.ts.pages[i]={pads:await buildPads(o.pads),cfg:Object.assign(tsCfgDef(),o.cfg||{}),name,ac:o.ac||''};
     TSs.hov=-1;tsRender();
   }else{
     mrStopAll();const p=await mrBuild(o);p.name=name;PG.mr.pages[PG.mr.idx]=p;mrSync();
@@ -1191,11 +1223,12 @@ $('pdel').onclick=()=>{
 /* ---- ライブセット（アプリ全体の保存） ---- */
 let LSn='';
 const lsUI=()=>{$('lsn').textContent=LSn||'未保存'};
-const lsSer=()=>({ver:1,name:LSn,sampler:serialize(),xy:xySer(),th:thSer(),ts:tsSer(),mr:mrSer()});
+const lsSer=()=>({ver:1,name:LSn,sampler:serialize(),xy:xySer(),th:thSer(),ts:tsSer(),mr:mrSer(),lay:JSON.parse(JSON.stringify(LAY))});
 async function lsLoad(o){
   stopAll();tsStopAll();xyStop();mrStopAll();
   if(o.sampler)await load(o.sampler);
   setXYState(o.xy);setTHState(o.th);await tsSetState(o.ts);if(o.mr)await mrSetState(o.mr);
+  if(o.lay)setLay(o.lay);
   LSn=o.name||'';lsUI();pgUI();
   autosave();saveMode('xy');saveMode('th');saveMode('mr');dbPut('__ls__',LSn).catch(()=>{});
 }
@@ -1220,7 +1253,7 @@ $('lsSave').onclick=async()=>{
 };
 $('lsNew').onclick=()=>twoTap($('lsNew'),'もう一度タップで初期化',()=>{
   stopAll();tsStopAll();
-  mrStopAll();S={names:[''],pages:[blankPage()]};render();setXYState({pages:[xyDef()]});setTHState({pages:[thDef()]});tsSetState({pages:[]});mrSetState({pages:[]});
+  mrStopAll();S={names:[''],pages:[blankPage()]};render();setXYState({pages:[xyDef()]});setTHState({pages:[thDef()]});tsSetState({pages:[]});mrSetState({pages:[]});setLay(null);
   LSn='';$('lsi').value='';lsUI();autosave();saveMode('xy');saveMode('th');dbPut('__ls__','').catch(()=>{});toast('初期化しました');
 });
 /* ================= テルミン式サンプラー ================= */
@@ -1275,7 +1308,8 @@ function tsStep(){
   tsDraw();
   if(EDIT&&++thm%3===0)tsMeters();
 }
-function tsDraw(){
+function tsDraw(){const sv=COL.ac;COL.ac=curTS().ac||sv;try{tsDraw0()}finally{COL.ac=sv}}
+function tsDraw0(){
   const cv=$('tsc'),g=cv.getContext('2d'),W=cv.clientWidth,H=cv.clientHeight,dpr=Math.min(2,devicePixelRatio||1);
   if(!W||!H)return;
   if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
@@ -1330,7 +1364,7 @@ const saveLay=()=>dbPut('__lay__',LAY).catch(()=>{});
 const canAdd=m=>EDIT&&pgN(m)<MAXP;
 function newPage(m){
   const P=PG[m];if(m==='ts')return tsNew();if(m==='mr')return mrNew();
-  const c=JSON.parse(JSON.stringify(P.pages[P.idx]));c._n='';return c;
+  const c=JSON.parse(JSON.stringify(P.pages[P.idx]));c._n='';c._ac='';return c;
 }
 function nearVis(id){
   const o=LAY.order,i=o.indexOf(id);
@@ -1347,6 +1381,7 @@ function applyLay(target){
   DEF_ORDER.forEach(id=>$(id).style.display=LAY.hidden[id]?'none':'');
   if(target)$(target).scrollIntoView({behavior:'auto'});
 }
+function setLay(o){const cur=fnCur();LAY=normLay(o);applyLay(LAY.hidden[cur]?nearVis(cur):cur);saveLay()}
 function goHome(){$(LAY.hidden.s1?visIds()[0]:'s1').scrollIntoView({behavior:'auto'})}
 /* ページの入れ替え */
 function pgSwap(m,a,b){
@@ -1385,6 +1420,7 @@ function ovBuild(){
       const c=document.createElement('div');
       c.className='ovc'+(p===ci?' rc':'')+(id===cur&&p===ci?' cur':'');c.dataset.id=id;c.dataset.p=p;
       c.style.width=c.style.height=cs+'px';
+      const ac=m?accGet(m,p):'';if(ac){c.style.borderColor=ac;c.style.borderWidth='2px'}
       const t=document.createElement('b');t.textContent=p+1;c.append(t);
       const pn=m?pgNameAt(m,p):'';if(pn&&cs>=56){const sm=document.createElement('small');sm.textContent=pn;c.append(sm)}
       row.append(c);
@@ -1396,8 +1432,7 @@ function ovOpen(b){
   const r=b.getBoundingClientRect(),w=$('ovw');
   OV.open=true;OV.lay=false;OV.hv=null;
   w.classList.remove('lay');w.classList.add('show');$('ovtt').textContent='OVERVIEW';
-  const lb=$('ovLay');lb.style.left=Math.max(14,r.left)+'px';lb.style.bottom=(innerHeight-r.top+12)+'px';
-  w.style.setProperty('--ovb',(innerHeight-r.top+12+64+12)+'px');
+  w.style.setProperty('--ovb','calc(env(safe-area-inset-bottom,0px) + 14px)');
   ovBuild();
 }
 function ovClose(){
@@ -1418,28 +1453,31 @@ function ovLayout(){
   ovBuild();
 }
 function ovHover(x,y){
+  if(Math.hypot(x-ovX0,y-ovY0)<18){$('ovw').querySelectorAll('.hv').forEach(n=>n.classList.remove('hv'));OV.hv=null;return}
   const e=document.elementFromPoint(x,y),c=e&&e.closest?e.closest('.ovc'):null,l=e&&e.closest?e.closest('#ovLay'):null;
   $('ovw').querySelectorAll('.hv').forEach(n=>n.classList.remove('hv'));OV.hv=null;
   if(c&&!OV.lay){c.classList.add('hv');OV.hv={id:c.dataset.id,p:+c.dataset.p}}
   else if(l&&!OV.lay){l.classList.add('hv');OV.hv='lay'}
 }
 function ovRelease(){const t=OV.hv;OV.hv=null;if(t==='lay')ovLayout();else if(t&&t.id)ovGo(t.id,t.p);else ovClose()}
-let ovTimer=0,ovHold=false;
+let ovTimer=0,ovHold=false,ovWas=0,ovX0=0,ovY0=0;
 document.querySelectorAll('.fnb').forEach(b=>{
   b.addEventListener('pointerdown',e=>{
     e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}
     if(OV.open)return;
-    ovHold=false;clearTimeout(ovTimer);
+    ovX0=e.clientX;ovY0=e.clientY;ovHold=false;clearTimeout(ovTimer);
     ovTimer=setTimeout(()=>{ovHold=true;ovOpen(b);if(navigator.vibrate)navigator.vibrate(12)},400);
   });
-  b.addEventListener('pointermove',e=>{if(ovHold)ovHover(e.clientX,e.clientY)});
-  b.addEventListener('pointerup',e=>{
-    clearTimeout(ovTimer);
-    if(ovHold){ovHold=false;ovRelease()}else toast('長押しでオーバービューを開きます');   /* 単押しでは開かない（誤操作防止） */
-  });
-  b.addEventListener('pointercancel',()=>{clearTimeout(ovTimer);if(ovHold){ovHold=false;ovClose()}});
+  /* 単押しでは開かない（誤操作防止） */
+  b.addEventListener('pointerup',()=>{if(!OV.open&&performance.now()-ovWas>300)toast('長押しでオーバービューを開きます')});
   b.addEventListener('contextmenu',e=>e.preventDefault());
 });
+/* 指を離したら必ず確定（マス目の上なら移動／レイアウトボタンの上ならレイアウト／それ以外は閉じる）。キャプチャが外れても拾えるよう window で受ける */
+addEventListener('pointermove',e=>{if(ovHold)ovHover(e.clientX,e.clientY)},true);
+addEventListener('pointerup',e=>{clearTimeout(ovTimer);if(ovHold){ovHold=false;ovWas=performance.now();ovHover(e.clientX,e.clientY);ovRelease()}},true);
+addEventListener('pointercancel',()=>{clearTimeout(ovTimer);if(ovHold){ovHold=false;ovWas=performance.now();ovClose()}},true);
+/* 念のため：長押し操作が終わっているのに開いたままなら、タップで閉じられる */
+$('ovw').addEventListener('pointerdown',e=>{if(OV.open&&!OV.lay&&!ovHold&&!e.target.closest('#ovLay'))ovClose()});
 $('ovDone').onclick=ovClose;
 /* レイアウトモード：表示/非表示の切り替え */
 $('ovg').addEventListener('click',e=>{
@@ -1684,53 +1722,63 @@ $('pAllOut').onclick=async()=>exportKeys(await presetKeys(),MN[PM]+'-presets');
 const MR={armed:true,live:0,lvl:0,lastL:0,bars:new Array(48).fill(0),ring:[],vs:[],bus:null,last:0,on:false,pk:0,t0:0,rel:true,rot:0,vis:false};
 let mrf=0,mgp=null,mrT;
 const curMR=()=>PG.mr.pages[PG.mr.idx];
-const mrPageSer=p=>({name:p.name||'',n:p.n,d:p.d,vm:p.vm,vol:p.vol,thr:p.thr,dyn:p.dyn,gap:p.gap,cut:p.cut});
-const mrSer=()=>({idx:PG.mr.idx,armed:MR.armed,pages:PG.mr.pages.map(mrPageSer)});
+const mrPageSer=p=>({ac:p.ac||'',armed:p.armed!==false,name:p.name||'',n:p.n,d:p.d,vm:p.vm,vol:p.vol,thr:p.thr,dyn:p.dyn,gap:p.gap,cut:p.cut});
+const mrSer=()=>({idx:PG.mr.idx,pages:PG.mr.pages.map(mrPageSer)});
 async function mrBuild(o){const p=Object.assign(mrNew(),o||{});p.b=null;if(p.d)p.b=await decode(p.d).catch(()=>null);return p}
 async function mrSetState(o){
   mrStopAll();
-  const pages=[];for(const pg of ((o&&o.pages)||[]))pages.push(await mrBuild(pg));
+  const pages=[];for(const pg of ((o&&o.pages)||[]))pages.push(await mrBuild(Object.assign({armed:!o||o.armed!==false},pg)));
   if(!pages.length)pages.push(mrNew());
   PG.mr={pages,idx:Math.min((o&&o.idx)||0,pages.length-1),name:''};
-  MR.armed=!o||o.armed!==false;mrSync();pgUI();
+  mrSync();pgUI();
 }
 function mrSave(){clearTimeout(mrT);mrT=setTimeout(()=>dbPut('__mr__',mrSer()).catch(()=>{}),500)}
-const mrCut=()=>{const p=curMR();return MR.armed&&!EDIT&&p.cut&&!!p.b};   /* 演奏可能中は他機能の「揺れ効果」を止める */
-function mrStopAll(){
-  const vs=MR.vs;MR.vs=[];
+const mrCut=()=>!EDIT&&PG.mr.pages.some(p=>p.armed&&p.cut&&p.b);   /* 演奏可能なページがある間は他機能の「揺れ効果」を止める */
+const mrRt=p=>p.rt||(p.rt={on:false,pk:0,t0:0,rel:true,last:0,vs:[]});
+function mrStopPage(p){
+  const rt=mrRt(p),vs=rt.vs;rt.vs=[];
   vs.forEach(v=>{try{v.g.gain.setTargetAtTime(0,ctx.currentTime,.01);v.s.stop(ctx.currentTime+.06)}catch(e){}});
 }
+function mrStopAll(){PG.mr.pages.forEach(mrStopPage)}
 function mrPlay(p,l){
-  if(p.vm==='block'&&MR.vs.length)return;if(p.vm==='cut')mrStopAll();
+  const rt=mrRt(p);
+  if(p.vm==='block'&&rt.vs.length)return;if(p.vm==='cut')mrStopPage(p);
   ac();if(!MR.bus){MR.bus=ctx.createGain();MR.bus.connect(master)}
   const amp=.1+.9*Math.pow(l,.85),gv=p.vol*(1-p.dyn+p.dyn*amp);
   const s=ctx.createBufferSource(),g=ctx.createGain();
   s.buffer=p.b;g.gain.value=gv;s.connect(g);g.connect(MR.bus);
-  const v={s,g};MR.vs.push(v);s.onended=()=>{MR.vs=MR.vs.filter(x=>x!==v)};
-  if(MR.vs.length>8){const o=MR.vs.shift();try{o.g.gain.setTargetAtTime(0,ctx.currentTime,.01);o.s.stop(ctx.currentTime+.05)}catch(e){}}
+  const v={s,g};rt.vs.push(v);s.onended=()=>{rt.vs=rt.vs.filter(x=>x!==v)};
+  if(rt.vs.length>8){const o=rt.vs.shift();try{o.g.gain.setTargetAtTime(0,ctx.currentTime,.01);o.s.stop(ctx.currentTime+.05)}catch(e){}}
   s.start();
-  MR.lvl=Math.max(MR.lvl,.25+.75*l);MR.lastL=l;
-  for(let i=0;i<MR.bars.length;i++)MR.bars[i]=Math.max(MR.bars[i],(.35+.65*Math.random())*(.25+.75*l));
-  MR.ring.push({r:0,a:1,l});
+  if(p===curMR()){   /* ビジュアライザーは表示中のページの発音だけ反応 */
+    MR.lvl=Math.max(MR.lvl,.25+.75*l);MR.lastL=l;
+    for(let i=0;i<MR.bars.length;i++)MR.bars[i]=Math.max(MR.bars[i],(.35+.65*Math.random())*(.25+.75*l));
+    MR.ring.push({r:0,a:1,l});
+  }
 }
-function mrFire(pk,now){
-  const p=curMR();if(!p.b||now-MR.last<p.gap)return;if(p.vm==='block'&&MR.vs.length)return;MR.last=now;
+function mrFire(p,pk,now){
+  const rt=mrRt(p);if(!p.b||now-rt.last<p.gap)return;
+  if(p.vm==='block'&&rt.vs.length)return;rt.last=now;
   mrPlay(p,clamp((pk-p.thr)/Math.max(.08,1-p.thr)));
 }
-/* 動きの強さ(0〜1)のピークを検出して発音：しきい値を超えた山の頂点の強さ＝音量 */
+/* 動きの強さ(0〜1)を、全ページが同時に監視する。各ページが自分のしきい値・音で鳴る */
 function mrMotion(r,a,g,has){
   let s=0;
   if(has(r))s=Math.hypot(r.alpha||0,r.beta||0,r.gamma||0)/900;
   if(has(a))s=Math.max(s,Math.hypot(a.x||0,a.y||0,a.z||0)/28);
   else if(has(g)){if(mgp)s=Math.max(s,Math.hypot(g.x-mgp.x,g.y-mgp.y,g.z-mgp.z)/20);mgp={x:g.x,y:g.y,z:g.z}}
   s=Math.min(1,s);MR.live=Math.max(MR.live,s);
-  const p=curMR(),now=performance.now();
-  if(!(EDIT?MR.vis:MR.armed)||!p.b){MR.on=false;return}
-  if(s<p.thr*.6)MR.rel=true;
-  if(s>=p.thr&&MR.rel){
-    if(!MR.on){MR.on=true;MR.t0=now;MR.pk=s}else MR.pk=Math.max(MR.pk,s);
-    if(s<MR.pk*.8||now-MR.t0>40){mrFire(MR.pk,now);MR.on=false;MR.rel=false}
-  }else if(MR.on){mrFire(MR.pk,now);MR.on=false;MR.rel=false}
+  const now=performance.now();
+  PG.mr.pages.forEach(p=>mrStep(p,s,now));
+}
+function mrStep(p,s,now){
+  const rt=mrRt(p),act=EDIT?(MR.vis&&p===curMR()):p.armed;   /* 編集中は表示中のページだけ試し鳴らし */
+  if(!act||!p.b){rt.on=false;return}
+  if(s<p.thr*.6)rt.rel=true;
+  if(s>=p.thr&&rt.rel){
+    if(!rt.on){rt.on=true;rt.t0=now;rt.pk=s}else rt.pk=Math.max(rt.pk,s);
+    if(s<rt.pk*.8||now-rt.t0>40){mrFire(p,rt.pk,now);rt.on=false;rt.rel=s<p.thr*.6}
+  }else if(rt.on){mrFire(p,rt.pk,now);rt.on=false;rt.rel=s<p.thr*.6}
 }
 function mrSync(){
   const p=curMR(),pc=v=>Math.round(v*100)+'%';
@@ -1758,7 +1806,7 @@ $('mrClr').onclick=()=>{const p=curMR();p.d=null;p.b=null;p.n='';mrSync();mrSave
 $('mrTest').onclick=()=>{const p=curMR();if(p.b)mrPlay(p,.7);else toast('音声が未設定です')};
 $('mrw').addEventListener('click',()=>{
   if(EDIT)return;
-  MR.armed=!MR.armed;if(!MR.armed)mrStopAll();mrSave();toast(MR.armed?'演奏可能':'ミュート');
+  const p=curMR();p.armed=!p.armed;if(!p.armed)mrStopPage(p);mrSave();toast(p.armed?'このページ：演奏可能':'このページ：ミュート');
 });
 try{new IntersectionObserver(es=>{MR.vis=es[es.length-1].isIntersecting},{threshold:.3}).observe($('smr'))}catch(e){MR.vis=true}
 function mrFrame(){
@@ -1768,12 +1816,13 @@ function mrFrame(){
   if(MR.vis){mrDraw();if(EDIT&&++mrf%3===0)mrMeters()}
 }
 /* --- ビジュアライザー：円形・直線的なモノトーン。ミュート中は全体が半透明 --- */
-function mrDraw(cvo,ghost){
+function mrDraw(cvo,ghost){const sv=COL.ac;COL.ac=curMR().ac||sv;try{mrDraw0(cvo,ghost)}finally{COL.ac=sv}}
+function mrDraw0(cvo,ghost){
   const cv=cvo||$('cvm'),g=cv.getContext('2d'),W=cv.clientWidth,H=cv.clientHeight,dpr=Math.min(2,devicePixelRatio||1);
   if(!W||!H)return;
   if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
   g.setTransform(dpr,0,0,dpr,0,0);g.globalCompositeOperation='source-over';g.shadowBlur=0;g.clearRect(0,0,W,H);
-  const on=MR.armed&&!ghost,A=on?1:.12,p=curMR(),cx=W/2,cy=H/2-10,R=Math.min(W,H)*.27,TAU=Math.PI*2,TOP=-Math.PI/2;
+  const on=curMR().armed&&!ghost,A=on?1:.12,p=curMR(),cx=W/2,cy=H/2-10,R=Math.min(W,H)*.27,TAU=Math.PI*2,TOP=-Math.PI/2;
   const lvl=ghost?0:MR.lvl,live=ghost?0:MR.live,rot=ghost?0:MR.rot;
   const ln=(a,r0,r1)=>{g.beginPath();g.moveTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0);g.lineTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1);g.stroke()};
   g.lineCap='butt';g.lineJoin='miter';g.strokeStyle=COL.ac;g.fillStyle=COL.ac;
@@ -1801,6 +1850,36 @@ function mrDraw(cvo,ghost){
 }
 
 mrSync();
+
+/* ================= ページ別アクセントカラー ================= */
+function onColor(c){const n=parseInt(c.slice(1),16);return (0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))/255>.6?'#0a0a0b':'#ffffff'}
+function accVar(el,c){
+  if(c){el.style.setProperty('--pa',c);el.style.setProperty('--pon',onColor(c))}
+  else{el.style.removeProperty('--pa');el.style.removeProperty('--pon')}
+}
+function accGet(m,i){
+  if(m==='sampler')return (S.pages[i]&&S.pages[i].acc)||'';
+  const p=PG[m].pages[i];if(!p)return '';
+  return ((m==='xy'||m==='th')?p._ac:p.ac)||'';
+}
+function accSet(m,i,c){
+  if(m==='sampler'){if(!S.pages[i])return;S.pages[i].acc=c;const el=$('sc').children[i];if(el)accVar(el,c)}
+  else{const p=PG[m].pages[i];if(m==='xy'||m==='th')p._ac=c;else p.ac=c}
+}
+function accApply(m){
+  const el=$(ACSEC[m]);if(!el)return;
+  const c=accGet(m,pgI(m));if(el._ac===c)return;
+  el._ac=c;accVar(el,c);
+}
+function openAccent(m){ACm=m;buildAcc();show('acS')}
+function buildAcc(){
+  const cur=accGet(ACm,pgI(ACm)),g=$('swg');g.innerHTML='';
+  ACP.forEach(c=>{const b=document.createElement('button');b.dataset.c=c;if(c===cur)b.className='on';if(c)b.style.background=c;else b.textContent='標準';g.append(b)});
+  $('acC').value=/^#[0-9a-f]{6}$/i.test(cur)?cur:'#ffffff';
+}
+function setAcc(c){accSet(ACm,pgI(ACm),c);pgUI();saveMode(ACm);buildAcc()}
+$('swg').onclick=e=>{const b=e.target.closest('button');if(b)setAcc(b.dataset.c)};
+$('acC').oninput=e=>setAcc(e.target.value);
 
 /* ---------- Init ---------- */
 
