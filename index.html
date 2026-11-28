@@ -269,6 +269,20 @@ input[type=range]{accent-color:var(--pa,var(--ac))}
 .fxh .chip{width:auto;padding:0 18px;background:var(--card)}
 .fxh .chip.on{background:var(--ac);color:var(--on)}
 .fxp .sub{margin-top:8px}
+/* ---- v16: スナップ強化 / 専用スワイプ領域 / コレクト右配置 ---- */
+@supports(height:100dvh){html,body{height:100dvh}}
+#v{-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;scroll-snap-type:y mandatory}
+.scr{flex:0 0 100%;height:100%;min-height:0;scroll-snap-align:start;scroll-snap-stop:always}
+.sc{scroll-snap-type:x mandatory}
+.pg{scroll-snap-align:start;scroll-snap-stop:always}
+.hz{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.hz::-webkit-scrollbar{display:none}
+.hp{flex:0 0 100%;min-width:0;height:100%;display:flex;flex-direction:column;scroll-snap-align:start;scroll-snap-stop:always}
+.hp .lsw,#scl .lsw{flex:1;touch-action:pan-x pan-y}
+body:not(.ed) .pad{touch-action:none}
+.pgbar{touch-action:pan-y;min-height:60px}
+.chips.c6{grid-template-columns:repeat(6,minmax(0,1fr))}
+#dtPd .chip,#dtP .chip{height:34px}
 </style>
 </head>
 <body>
@@ -394,6 +408,8 @@ input[type=range]{accent-color:var(--pa,var(--ac))}
   <div class="bar"><button class="ib fnb" aria-label="オーバービュー（長押し）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg></button><div class="mode" id="mode6"><button data-m="play" class="on">▶ 演奏</button><button data-m="edit">✎ 編集</button></div><button class="ib" id="ilUndo" aria-label="ひとつ戻す">↶</button><button class="ib" id="ilRun" aria-label="再生バーの停止/再開">❚❚</button></div>
 </section>
 <section class="scr" id="s3">
+<div class="hz" id="hz">
+<div class="hp" id="lsp">
   <div class="lsw">
     <h3>LIVE SET</h3>
     <div class="sub">アプリ全体（サンプラー・XYパッド・テルミン・テルミン式サンプラー・マラカス式サンプラー・イラスト）の状態を、ライブセットとして保存・呼び出しできます。</div>
@@ -408,9 +424,8 @@ input[type=range]{accent-color:var(--pa,var(--ac))}
     <div class="sub">各項目の共有ボタンで、そのライブセットだけを .json ファイルにして送れます（iPhoneは共有シート／PCはダウンロード）。受け取った .json は「読み込む」で保存済みに追加されます（プリセットの .json も可）。同じ名前は上書きされ、現在の画面は変わりません。</div>
     <div class="sub" style="text-align:center;margin-top:18px">← 左スワイプで COLLECT（録音）へ</div>
   </div>
-  <div class="bar"><button class="ib fnb" aria-label="オーバービュー（長押し）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg></button></div>
-</section>
-<section class="scr" id="scl">
+</div>
+<div class="hp" id="scl">
   <div class="lsw">
     <h3>COLLECT</h3>
     <div id="clRec">
@@ -441,10 +456,12 @@ input[type=range]{accent-color:var(--pa,var(--ac))}
         <div class="sub">ONの間は試聴・WAV/MP3書き出し・サンプラーへ・保存に反映されます（保存すると音源に焼き込まれ、OFFに戻ります）。</div>
       </div>
       <label>書き出し</label>
-      <div class="row" style="margin-top:0"><button class="btn g sm" id="edWav">WAV</button><button class="btn g sm" id="edMp3">MP3</button><button class="btn g sm" id="edPad">サンプラーへ</button></div>
+      <div class="row" style="margin-top:0"><button class="btn g sm" id="edWav">WAV</button><button class="btn g sm" id="edMp3">MP3</button><button class="btn g sm" id="edPad">サンプラーへ…</button></div>
       <div class="row"><button class="btn g sm" id="edBack">戻る</button><button class="btn d sm" id="edDel">削除</button></div>
     </div>
   </div>
+</div>
+</div>
   <div class="bar"><button class="ib fnb" aria-label="オーバービュー（長押し）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg></button></div>
 </section>
 </div>
@@ -483,6 +500,16 @@ input[type=range]{accent-color:var(--pa,var(--ac))}
     <div id="pl"></div>
     <div class="row"><button class="btn g sm" id="pAllOut">すべて書き出し</button><button class="btn g sm" id="pIn">ファイルから読み込む</button></div>
     <div class="row"><button class="btn g" id="pnew">初期化</button><button class="btn d" id="pdel">このページを削除</button><button class="btn g" id="cl2">閉じる</button></div>
+  </section>
+  <section class="sheet" id="dtS">
+    <h3>割り当て先を選ぶ</h3>
+    <label>サンプラーの種類</label>
+    <div class="seg" id="dtK"><button data-v="sampler">サンプラー</button><button data-v="ts">テルミン式</button><button data-v="mr">マラカス式</button></div>
+    <label>ページ</label>
+    <div class="chips c7" id="dtP"></div>
+    <div id="dtPadW"><label>パッド番号</label><div class="chips c6" id="dtPd"></div></div>
+    <div class="sub" id="dtMsg"></div>
+    <div class="row"><button class="btn" id="dtGo">割り当てる</button><button class="btn g" id="dtCl">閉じる</button></div>
   </section>
 </div>
 <div id="toast"></div>
@@ -636,8 +663,8 @@ sc.addEventListener('click',e=>{
 
 
 /* ---------- Sheets ---------- */
-function show(id){$('ov').classList.add('show');$('setS').classList.toggle('show',id==='setS');$('preS').classList.toggle('show',id==='preS');$('acS').classList.toggle('show',id==='acS')}
-function hide(){$('ov').classList.remove('show');if(cur){stop(cur.pad);cur=null}}
+function show(id){$('ov').classList.add('show');$('setS').classList.toggle('show',id==='setS');$('preS').classList.toggle('show',id==='preS');$('acS').classList.toggle('show',id==='acS');$('dtS').classList.toggle('show',id==='dtS')}
+function hide(){$('ov').classList.remove('show');try{const a=document.activeElement;if(a&&a.blur&&a!==document.body)a.blur()}catch(e){}if(cur){stop(cur.pad);cur=null}}
 $('ov').addEventListener('click',e=>{if(e.target.id==='ov')hide()});
 $('cl1').onclick=$('cl2').onclick=$('cl3').onclick=hide;
 
@@ -749,10 +776,16 @@ function listen(){
   addEventListener('devicemotion',onMotion);
   if(XY.sens!=='on'){XY.sens='wait';sensUI();setTimeout(()=>{if(XY.sens==='wait'){XY.sens='none';sensUI();toast('センサー信号なし：揺れテストで代用できます')}},1500)}
 }
+function shakeGuard(r,a){
+  const ae=document.activeElement;if(!ae||ae.tagName!=='INPUT'||ae.type!=='text')return;
+  const w=r?Math.hypot(r.alpha||0,r.beta||0,r.gamma||0):0,l=a?Math.hypot(a.x||0,a.y||0,a.z||0):0;
+  if(w>120||l>6)ae.blur();
+}
 let pg=null;
 function onMotion(e){
   const r=e.rotationRate,a=e.acceleration,g=e.accelerationIncludingGravity,has=o=>o&&(o.x!=null||o.alpha!=null);
   if(!has(r)&&!has(a)&&!has(g))return;
+  shakeGuard(r,a);
   let v=0;
   if(has(r))v=Math.hypot(r.alpha||0,r.beta||0,r.gamma||0)/240;
   if(has(a))v=Math.max(v,Math.hypot(a.x||0,a.y||0,a.z||0)/7);
@@ -1439,9 +1472,9 @@ dbGet('__il__').then(c=>{if(c)ilSetState(c)}).catch(()=>{});
 /* ================= オーバービュー / レイアウト =================
    ・左下のボタンを「長押し」→ 全ページのマス目を表示。指を離した位置のマス目へジャンプ（単押しでは開かない）
    ・長押ししたままレイアウトボタンの上で離す → レイアウトモード（ページの入れ替え・機能の入れ替え・機能の表示/非表示） */
-const FNAME={smr:'マラカス式サンプラー',sts:'テルミン式サンプラー',s0:'テルミン',s1:'サンプラー',s2:'XYパッド',sil:'イラスト',s3:'ライブセット管理',scl:'コレクト'};
-const MODE_OF={smr:'mr',sts:'ts',s0:'th',s1:'sampler',s2:'xy',sil:'il',s3:null,scl:null};
-const DEF_ORDER=['smr','sts','s0','s1','s2','sil','s3','scl'];
+const FNAME={smr:'マラカス式サンプラー',sts:'テルミン式サンプラー',s0:'テルミン',s1:'サンプラー',s2:'XYパッド',sil:'イラスト',s3:'ライブセット／コレクト'};
+const MODE_OF={smr:'mr',sts:'ts',s0:'th',s1:'sampler',s2:'xy',sil:'il',s3:null};
+const DEF_ORDER=['smr','sts','s0','s1','s2','sil','s3'];
 let LAY={order:DEF_ORDER.slice(),hidden:{}};
 const normLay=o=>{
   const ord=((o&&o.order)||[]).filter(i=>DEF_ORDER.includes(i));
@@ -1488,7 +1521,7 @@ function pgSwap(m,a,b){
   }
 }
 const OV={open:false,lay:false,hv:null,drag:null};
-const pgCount=id=>MODE_OF[id]?pgN(MODE_OF[id]):1;
+const pgCount=id=>id==='s3'?2:MODE_OF[id]?pgN(MODE_OF[id]):1;
 const pgNameAt=(m,p)=>(m==='sampler'?S.names[p]:(m==='xy'||m==='th'?PG[m].pages[p]._n:PG[m].pages[p].name))||'';
 function ovBuild(){
   const box=$('ovg'),lay=OV.lay;box.innerHTML='';
@@ -1498,7 +1531,7 @@ function ovBuild(){
   const cs=Math.floor(clamp(Math.min((W-(C-1)*gap)/C,(H-R*(lh+5)-(R-1)*rg)/R),24,84));
   box.style.gap=rg+'px';
   ids.forEach(id=>{
-    const m=MODE_OF[id],n=pgCount(id),ci=m?pgI(m):0;
+    const m=MODE_OF[id],n=pgCount(id),ci=id==='s3'?hzI():m?pgI(m):0;
     const r=document.createElement('div');r.className='ovr'+(id===cur?' cr':'')+(LAY.hidden[id]?' hid':'');r.dataset.id=id;
     const h=document.createElement('div');h.className=lay?'ovh2':'ovn';h.style.height=lh+'px';
     const nm=document.createElement('span');nm.className='ovnm';nm.textContent=FNAME[id];
@@ -1513,7 +1546,7 @@ function ovBuild(){
       c.style.width=c.style.height=cs+'px';
       const ac=m?accGet(m,p):'';if(ac){c.style.borderColor=ac;c.style.borderWidth='2px'}
       const t=document.createElement('b');t.textContent=p+1;c.append(t);
-      const pn=m?pgNameAt(m,p):'';if(pn&&cs>=56){const sm=document.createElement('small');sm.textContent=pn;c.append(sm)}
+      const pn=m?pgNameAt(m,p):(id==='s3'?(p?'COLLECT':'LIVE SET'):'');if(pn&&cs>=56){const sm=document.createElement('small');sm.textContent=pn;c.append(sm)}
       row.append(c);
     }
     r.append(h,row);box.append(r);
@@ -1532,7 +1565,7 @@ function ovClose(){
   $('ovw').classList.remove('show','lay');
 }
 function ovGo(id,p){
-  ovClose();const m=MODE_OF[id];
+  ovClose();const m=MODE_OF[id];if(id==='s3')$('hz').scrollTo({left:p*$('hz').clientWidth});
   if(m&&p!==pgI(m)){if(m==='sampler')$('sc').scrollTo({left:p*$('sc').clientWidth});else pgSet(m,p)}
   $(id).scrollIntoView({behavior:'smooth'});
 }
@@ -1580,7 +1613,7 @@ $('ovg').addEventListener('click',e=>{
 /* レイアウトモード：マス目をドラッグ → ページの入れ替え／ヘッダーをドラッグ → 機能（横一列）の入れ替え */
 $('ovg').addEventListener('pointerdown',e=>{
   if(!OV.lay||OV.drag||e.target.closest('.ove'))return;
-  const c=e.target.closest('.ovc'),h=e.target.closest('.ovh2');if(!c&&!h)return;
+  const c=e.target.closest('.ovc'),h=e.target.closest('.ovh2');if(!c&&!h)return;if(c&&!MODE_OF[c.dataset.id])return;
   const row=(c||h).closest('.ovr');
   OV.drag={kind:c?'cell':'row',id:row.dataset.id,p:c?+c.dataset.p:0,el:c||row,sx:e.clientX,sy:e.clientY,pid:e.pointerId,moved:false,tg:null,gh:null,ox:0,oy:0};
   try{$('ovg').setPointerCapture(e.pointerId)}catch(_){}
@@ -1704,14 +1737,14 @@ swipeArea('s2','xy','xy','#xy','xy');   /* XYパッド上はタッチ演奏の�
     if(e.pointerId!==pid)return;
     const dx=e.clientX-sx,dy=e.clientY-sy;
     if(!drag){
-      if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.3){drag=true;sc.style.scrollSnapType='none';try{el.setPointerCapture(pid)}catch(_){}}
+      if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.3){drag=true;scDrag=true;sc.style.scrollSnapType='none';try{el.setPointerCapture(pid)}catch(_){}}
       else return;
     }
     sc.scrollLeft=s0-dx;
   });
   const end=e=>{
     if(e.pointerId!==pid)return;pid=null;
-    if(!drag)return;drag=false;last=performance.now();
+    if(!drag)return;drag=false;scDrag=false;last=performance.now();
     const w=sc.clientWidth||1,dx=e.clientX-sx,v=dx/Math.max(1,performance.now()-t0),n=S.pages.length+(EDIT&&S.pages.length<MAXP?1:0);
     let i=Math.round(sc.scrollLeft/w);
     if(Math.abs(v)>.45&&Math.abs(dx)>30)i=Math.round(s0/w)+(dx<0?1:-1);
@@ -2402,16 +2435,33 @@ async function edExport(fmt){
 }
 $('edWav').onclick=()=>edExport('wav');
 $('edMp3').onclick=()=>edExport('mp3');
-$('edPad').onclick=async()=>{
+const DST={k:'sampler',p:0,i:0};
+const DSTN={sampler:'サンプラー',ts:'テルミン式サンプラー',mr:'マラカス式サンプラー'};
+const dstPages=()=>DST.k==='sampler'?S.pages:DST.k==='ts'?PG.ts.pages:PG.mr.pages;
+const dstPad=()=>{const pg=dstPages()[DST.p];return DST.k==='sampler'?pg[DST.i]:DST.k==='ts'?pg.pads[DST.i]:pg};
+function dstUI(){
+  const pages=dstPages();DST.p=clamp(DST.p,0,pages.length-1);
+  [...$('dtK').children].forEach(b=>b.classList.toggle('on',b.dataset.v===DST.k));
+  $('dtP').innerHTML=pages.map((_,i)=>'<button class="chip'+(i===DST.p?' on':'')+'" data-p="'+i+'">'+(i+1)+'</button>').join('');
+  const mr=DST.k==='mr';$('dtPadW').style.display=mr?'none':'';
+  if(!mr){const pg=pages[DST.p],pads=DST.k==='sampler'?pg:pg.pads;DST.i=clamp(DST.i,0,pads.length-1);
+    $('dtPd').innerHTML=pads.map((p,i)=>'<button class="chip'+(i===DST.i?' on':'')+'" data-i="'+i+'">'+(i+1)+(p.b?'•':'')+'</button>').join('')}
+  const t=dstPad();
+  $('dtMsg').textContent=(mr?'ページ '+(DST.p+1):'ページ '+(DST.p+1)+' ／ パッド '+(DST.i+1))+(t.b?'：「'+t.n+'」を上書きします。':'：空きです。')+'（• は割り当て済み）';
+}
+$('dtK').onclick=e=>{const b=e.target.closest('button');if(b){DST.k=b.dataset.v;dstUI()}};
+$('dtP').onclick=e=>{const b=e.target.closest('.chip');if(b){DST.p=+b.dataset.p;dstUI()}};
+$('dtPd').onclick=e=>{const b=e.target.closest('.chip');if(b){DST.i=+b.dataset.i;dstUI()}};
+$('dtCl').onclick=hide;
+$('edPad').onclick=()=>{if(!RC.pcm)return;dstUI();show('dtS')};
+$('dtGo').onclick=async()=>{
   if(!RC.pcm)return;
   try{
-    const d=wavEnc(edOut(),RC.sr);ac();const b=await decode(d);
-    for(let p=0;p<S.pages.length;p++)for(let i=0;i<S.pages[p].length;i++){
-      const pad=S.pages[p][i];
-      if(!pad.b){pad.d=d;pad.b=b;pad.n=edName();updPad(pad);updHint();autosave();toast('サンプラー '+(p+1)+'-'+(i+1)+' に追加しました');return}
-    }
-    toast('サンプラーに空きパッドがありません');
-  }catch(e){toast('追加できませんでした')}
+    const d=wavEnc(edOut(),RC.sr);ac();const b=await decode(d),nm=edName(),t=dstPad();
+    if(DST.k==='mr'){mrStopAll();t.d=d;t.b=b;t.n=nm;if(DST.p===PG.mr.idx)mrSync();mrSave()}
+    else{stop(t);t.d=d;t.b=b;t.n=nm;updPad(t);updHint();autosave()}
+    hide();toast(DSTN[DST.k]+' '+(DST.p+1)+(DST.k==='mr'?'':'-'+(DST.i+1))+' に割り当てました');
+  }catch(e){toast('割り当てできませんでした')}
 };
 /* --- 保存済み一覧 --- */
 async function clList(){
@@ -2447,9 +2497,32 @@ function hSwipe(id,sign,target){
   };
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
 }
-hSwipe('s3',-1,'scl');   /* ライブセットを左へスワイプ → コレクト */
-hSwipe('scl',1,'s3');    /* コレクトを右へスワイプ → ライブセット */
+
 rcUI();
+
+/* ---- 画面・ページの吸着補正（中途半端な位置で止まったら1画面単位に戻す） ---- */
+let scDrag=false,tDown=0;
+['touchstart','touchend','touchcancel'].forEach(t=>addEventListener(t,e=>{tDown=e.touches.length},{capture:true,passive:true}));
+function snapFix(el,ax){
+  let t=0;
+  const run=()=>{
+    if(tDown||(el===sc&&scDrag)){t=setTimeout(run,160);return}
+    const s=ax==='y'?el.clientHeight:el.clientWidth;if(!s)return;
+    const pos=ax==='y'?el.scrollTop:el.scrollLeft,n=Math.round(pos/s);
+    if(Math.abs(pos-n*s)>2)el.scrollTo(ax==='y'?{top:n*s,behavior:'smooth'}:{left:n*s,behavior:'smooth'});
+  };
+  el.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(run,140)},{passive:true});
+}
+snapFix($('v'),'y');snapFix(sc,'x');snapFix($('hz'),'x');
+function hzI(){const z=$('hz');return Math.round(z.scrollLeft/(z.clientWidth||1))}
+/* ---- iOS「シェイクで取り消し」対策：テキスト入力のフォーカス/undo履歴を残さない ---- */
+document.querySelectorAll('input[type=text]').forEach(i=>{
+  i.setAttribute('autocomplete','off');i.setAttribute('autocorrect','off');i.setAttribute('autocapitalize','off');i.setAttribute('spellcheck','false');i.enterKeyHint='done';
+  i.addEventListener('blur',()=>{i.value=i.value});
+  i.addEventListener('keydown',e=>{if(e.key==='Enter')i.blur()});
+});
+addEventListener('beforeinput',e=>{if(e.inputType==='historyUndo'||e.inputType==='historyRedo')e.preventDefault()},true);
+addEventListener('pointerdown',e=>{const a=document.activeElement;if(a&&a.tagName==='INPUT'&&a.type==='text'&&e.target!==a)a.blur()},true);
 
 /* ---------- Init ---------- */
 
