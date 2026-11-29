@@ -1,7 +1,7 @@
 // オフラインでも起動できるよう、アプリ本体と MediaPipe のファイルをキャッシュします。
 // index.html を更新したら VERSION を上げてください。
-// build: +distortion; collect right of liveset + export target picker + snap fix + shake-undo guard
-const VERSION = 'sampler-v18';
+// build: big scrolling layout + stronger normalize + indicator; page gain in layout + demo + live/collect from overview; +volume curve/normalize/master+trim; +distortion; collect right of liveset + export target picker + snap fix + shake-undo guard
+const VERSION = 'sampler-v22';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
